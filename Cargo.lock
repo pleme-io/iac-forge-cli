@@ -13,9 +13,9 @@ dependencies = [
 
 [[package]]
 name = "ansible-forge"
-version = "0.1.6"
+version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f04b3f5083a483f1a51a170bdffada21b7783f5a5557ba134fa6e8fa0d80f0ef"
+checksum = "0cee7057d122752ade7aa503e6bb7a8c28ff5e45900ef84bed11f6fa39c54139"
 dependencies = [
  "iac-forge",
  "serde",
@@ -224,15 +224,15 @@ dependencies = [
 
 [[package]]
 name = "crossplane-forge"
-version = "0.1.1"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdfd6e76d653258cec8d900f2839bb7e1d91867d81695a28905bf64f2b7b264e"
+checksum = "b6bc3a42302c2daa8c638c094d62577db925bb40cb99f1ee0bb91658680b4499"
 dependencies = [
  "go-synthesizer",
  "iac-forge",
  "serde",
  "serde_json",
- "serde_yaml_ng",
+ "serde_norway",
  "thiserror",
  "toml",
 ]
@@ -329,21 +329,21 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "helm-forge"
-version = "0.1.1"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf324ce97d40fe1b0b2059dbf4fd8b6034e7c278ccb3254ec357aefd1180cb6e"
+checksum = "d5e3f588adc2c1f1f11cf6a9c197cd34f175d8f82af45f0dd0a5f7075310ddf2"
 dependencies = [
  "iac-forge",
  "serde",
  "serde_json",
- "serde_yaml_ng",
+ "serde_norway",
 ]
 
 [[package]]
 name = "iac-forge"
-version = "0.1.5"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d7debe94753bde9ad1d60735d39aa96af70e98e19cac8df295d41408de29703"
+checksum = "0a374337acf6cb47784e720e54b6c7a693d9a17200c2ad46edfa22241322ce7d"
 dependencies = [
  "blake3",
  "meimei",
@@ -489,16 +489,16 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "openapi-forge"
-version = "0.1.7"
+version = "0.1.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba0d692bfa4a3bcd8d438a32137df663300b3c75b8bd282b2164b0bddf30de7f"
+checksum = "9dd14e17025883662667d434071668b802222f8da4baae1d68cabc8efafc8a61"
 dependencies = [
  "indexmap",
  "pleme-io-takumi",
  "sekkei",
  "serde",
  "serde_json",
- "serde_yaml_ng",
+ "serde_norway",
  "thiserror",
 ]
 
@@ -510,9 +510,9 @@ checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 
 [[package]]
 name = "pleme-io-takumi"
-version = "0.1.2"
+version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ffaca7708d11e770b80cc69993aaa791a9bfcd61ec138f0be9e364177384ab42"
+checksum = "f62dde6433e76e0c4a8bc1919dadc74d8fa5679107217851a6aac72416556538"
 dependencies = [
  "indexmap",
  "sekkei",
@@ -531,9 +531,9 @@ dependencies = [
 
 [[package]]
 name = "pulumi-forge"
-version = "0.1.7"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e55af64d00b6fbdff380d7ae948572c1dfbb3f233e836074178aca85ae0b832"
+checksum = "023366a646e2854bef5a245014c8690b433dc6edfba7d35694e281e86fb3df21"
 dependencies = [
  "iac-forge",
  "serde",
@@ -582,13 +582,13 @@ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "sekkei"
-version = "0.1.1"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c292eaa6530dcd2f082f7812cb50bbddc9248a4f1dfb43b6d8c28653ecffd414"
+checksum = "e5d0101ba01060b127d14d61dbf7f7394ad86dbf5c70fc7fd6fcb98ae14d919c"
 dependencies = [
  "serde",
  "serde_json",
- "serde_yaml_ng",
+ "serde_norway",
  "thiserror",
 ]
 
@@ -636,25 +636,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_spanned"
-version = "0.6.9"
+name = "serde_norway"
+version = "0.9.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf41e0cfaf7226dca15e8197172c295a782857fcb97fad1808a166870dee75a3"
-dependencies = [
- "serde",
-]
-
-[[package]]
-name = "serde_yaml_ng"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b4db627b98b36d4203a7b458cf3573730f2bb591b28871d916dfa9efabfd41f"
+checksum = "e408f29489b5fd500fab51ff1484fc859bb655f32c671f307dcd733b72e8168c"
 dependencies = [
  "indexmap",
  "itoa",
  "ryu",
  "serde",
- "unsafe-libyaml",
+ "unsafe-libyaml-norway",
+]
+
+[[package]]
+name = "serde_spanned"
+version = "1.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
+dependencies = [
+ "serde_core",
 ]
 
 [[package]]
@@ -671,9 +671,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "steampipe-forge"
-version = "0.1.7"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23b6e8bd560479fb6049645a1adcc891c02292cc5b72e43bda12cacc3f2967ee"
+checksum = "94a077e2c273764d1300e1e03bb10f736e8789bdfd35bf332876e58922f56d21"
 dependencies = [
  "iac-forge",
  "serde",
@@ -729,9 +729,9 @@ dependencies = [
 
 [[package]]
 name = "terraform-forge"
-version = "0.1.6"
+version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e7754aece54811196fff96910b1c654134d4005bcbf131703ca9a06c93463b9"
+checksum = "88ed94f5534c53625555d51cca18ded81a3e7172e8e1e0acd92137dcfd866e23"
 dependencies = [
  "go-synthesizer",
  "iac-forge",
@@ -766,44 +766,42 @@ dependencies = [
 
 [[package]]
 name = "toml"
-version = "0.8.23"
+version = "1.2.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
-dependencies = [
- "serde",
- "serde_spanned",
- "toml_datetime",
- "toml_edit",
-]
-
-[[package]]
-name = "toml_datetime"
-version = "0.6.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c"
-dependencies = [
- "serde",
-]
-
-[[package]]
-name = "toml_edit"
-version = "0.22.27"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
+checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
 dependencies = [
  "indexmap",
- "serde",
+ "serde_core",
  "serde_spanned",
  "toml_datetime",
- "toml_write",
+ "toml_parser",
+ "toml_writer",
  "winnow",
 ]
 
 [[package]]
-name = "toml_write"
-version = "0.1.2"
+name = "toml_datetime"
+version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
+checksum = "173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
+name = "toml_parser"
+version = "1.1.7+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
+dependencies = [
+ "winnow",
+]
+
+[[package]]
+name = "toml_writer"
+version = "1.2.0+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "unicode-ident"
@@ -812,10 +810,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
 
 [[package]]
-name = "unsafe-libyaml"
-version = "0.2.11"
+name = "unsafe-libyaml-norway"
+version = "0.2.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861"
+checksum = "b39abd59bf32521c7f2301b52d05a6a2c975b6003521cbd0c6dc1582f0a22104"
 
 [[package]]
 name = "utf8parse"
@@ -938,12 +936,9 @@ dependencies = [
 
 [[package]]
 name = "winnow"
-version = "0.7.15"
+version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945"
-dependencies = [
- "memchr",
-]
+checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 
 [[package]]
 name = "zmij"

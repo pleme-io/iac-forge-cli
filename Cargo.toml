@@ -32,20 +32,20 @@ helm = ["dep:helm-forge"]
 # train. Restore once pangea-forge is reachable + buildable.
 
 [dependencies]
-openapi-forge = "0.1"
-iac-forge = "0.1"
-terraform-forge = { version = "0.1", optional = true }
-pulumi-forge = { version = "0.1", optional = true }
-crossplane-forge = { version = "0.1", optional = true }
-ansible-forge = { version = "0.1", optional = true }
-steampipe-forge = { version = "0.1", optional = true }
-helm-forge = { version = "0.1", optional = true }
+openapi-forge = "0.1.10"
+iac-forge = "0.2.1"
+terraform-forge = { version = "0.1.7", optional = true }
+pulumi-forge = { version = "0.1.8", optional = true }
+crossplane-forge = { version = "0.1.4", optional = true }
+ansible-forge = { version = "0.1.11", optional = true }
+steampipe-forge = { version = "0.1.8", optional = true }
+helm-forge = { version = "0.1.5", optional = true }
 chrono = "0.4"
 clap = { version = "4", features = ["derive"] }
 colored = "3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-toml = "0.8"
+toml = "1"
 glob = "0.3"
 
 [dev-dependencies]
