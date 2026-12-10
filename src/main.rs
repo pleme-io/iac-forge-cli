@@ -64,6 +64,34 @@ struct Cli {
     command: Commands,
 }
 
+#[derive(Debug, Clone, ValueEnum)]
+pub enum SurfaceEcosystem {
+    Ansible,
+}
+
+#[derive(Subcommand)]
+enum SurfaceCommand {
+    /// Extract the consumer-visible surface of an artifact as canonical JSON
+    Extract {
+        #[arg(long, value_enum)]
+        ecosystem: SurfaceEcosystem,
+        #[arg(long)]
+        path: PathBuf,
+    },
+    /// Judge that NEW keeps everything OLD offers; exit 0 superset, 1 narrowed, 2 error
+    Gate {
+        #[arg(long, value_enum)]
+        ecosystem: SurfaceEcosystem,
+        #[arg(long)]
+        old: PathBuf,
+        #[arg(long)]
+        new: PathBuf,
+        /// JSON list of recorded waivers: {kind, path, reason}
+        #[arg(long)]
+        waivers: Option<PathBuf>,
+    },
+}
+
 #[derive(clap::Args)]
 struct SurfaceArgs {
     /// Target backend platform
@@ -125,6 +153,12 @@ enum Commands {
     Generate {
         #[command(flatten)]
         args: SurfaceArgs,
+    },
+
+    /// Consumer-surface extraction and the superset gate (GS-13)
+    Surface {
+        #[command(subcommand)]
+        command: SurfaceCommand,
     },
 
     /// Regenerate in memory and compare with the committed output and lock; exit 0 clean, 1 drift, 2 error
@@ -303,6 +337,27 @@ fn main() {
 
     let result = match cli.command {
         Commands::Generate { args } => commands::generate::run_locked(&args.inputs(false), args.lock.as_deref()),
+        Commands::Surface { command } => {
+            let (json, code) = match command {
+                SurfaceCommand::Extract { ecosystem, path } => match commands::surface_gate::load(&ecosystem, &path) {
+                    Ok(s) => (serde_json::to_string_pretty(&s), 0),
+                    Err(e) => (serde_json::to_string(&iac_forge::surface::Judgement::error(e.to_string())), 2),
+                },
+                SurfaceCommand::Gate { ecosystem, old, new, waivers } => {
+                    let j = commands::surface_gate::gate(&ecosystem, &old, &new, waivers.as_deref());
+                    let code = j.verdict.exit_code();
+                    (serde_json::to_string_pretty(&j), code)
+                }
+            };
+            match json {
+                Ok(text) => println!("{text}"),
+                Err(e) => {
+                    eprintln!("{} {e}", "error:".red().bold());
+                    process::exit(2);
+                }
+            }
+            process::exit(code);
+        }
         Commands::Check { args } => {
             let receipt = commands::surface::check(&args.inputs(true), args.lock.as_deref());
             match serde_json::to_string(&receipt) {

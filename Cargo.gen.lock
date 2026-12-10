@@ -1,20 +1,81 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "d52f65adcfc68a68464ca1657b57ac0eed038e4082eb9ad17cbe440d404a3cbd",
+  "cargo_lock_sha256": "304e5750b463564adfff26ef996b41a16ef6d284de774358c7f9efcfd0fa11db",
   "manifest_sha256": {
-    "Cargo.toml": "7f7e87050a47e4bca27c4d3a6137cd59cbbe16e3d491b82192df7cc5f492acb1"
+    "Cargo.toml": "9cd0e7c92458faea7fa5af430b2efaf6a1b67825804a9fb63e1ddc7f79ffe216"
   },
   "target_resolves": {
     "base": {
-      "ansible-forge-0.1.11": {
+      "ahash-0.8.16": {
         "runtime_dependencies": [
           {
-            "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "name": "cfg_if",
+            "package_key": "cfg-if-1.0.5",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
             "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "once_cell",
+            "package_key": "once_cell-1.21.4",
+            "kind": "normal",
+            "features": [
+              "alloc"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": "cfg(not(all(target_arch = \"arm\", target_os = \"none\")))",
+            "tree": "target"
+          },
+          {
+            "name": "zerocopy",
+            "package_key": "zerocopy-0.8.66",
+            "kind": "normal",
+            "features": [
+              "simd"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [
+          {
+            "name": "version_check",
+            "package_key": "version_check-0.9.5",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
+        "features": []
+      },
+      "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": {
+        "runtime_dependencies": [
+          {
+            "name": "iac_forge",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rustpython_parser",
+            "package_key": "rustpython-parser-0.4.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
             "target": null,
             "tree": "target"
           },
@@ -41,6 +102,16 @@
             "tree": "target"
           },
           {
+            "name": "serde_yaml",
+            "package_key": "serde_yaml-0.9.34+deprecated",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
             "name": "toml",
             "package_key": "toml-1.2.3+spec-1.1.0",
             "kind": "normal",
@@ -52,7 +123,9 @@
           }
         ],
         "build_dependencies": [],
-        "features": []
+        "features": [
+          "surface"
+        ]
       },
       "anstream-1.0.0": {
         "runtime_dependencies": [
@@ -155,6 +228,14 @@
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
+      },
+      "anyhow-1.0.105": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "std"
+        ]
       },
       "arrayvec-0.7.9": {
         "runtime_dependencies": [],
@@ -430,7 +511,7 @@
           },
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -494,6 +575,95 @@
         "build_dependencies": [],
         "features": []
       },
+      "crunchy-0.2.4": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "limit_128"
+        ]
+      },
+      "derive_more-1.0.0": {
+        "runtime_dependencies": [
+          {
+            "name": "derive_more_impl",
+            "package_key": "derive_more-impl-1.0.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "display",
+          "from",
+          "into",
+          "std"
+        ]
+      },
+      "derive_more-impl-1.0.0": {
+        "runtime_dependencies": [
+          {
+            "name": "proc_macro2",
+            "package_key": "proc-macro2-1.0.107",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "quote",
+            "package_key": "quote-1.0.47",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "syn",
+            "package_key": "syn-2.0.119",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unicode_xid",
+            "package_key": "unicode-xid-0.2.6",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "display",
+          "from",
+          "into"
+        ]
+      },
+      "either-1.19.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "std",
+          "use_std"
+        ]
+      },
       "equivalent-1.0.3": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -550,6 +720,53 @@
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
+      },
+      "getopts-0.2.24": {
+        "runtime_dependencies": [
+          {
+            "name": "unicode_width",
+            "package_key": "unicode-width-0.2.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "unicode"
+        ]
+      },
+      "getrandom-0.2.17": {
+        "runtime_dependencies": [
+          {
+            "name": "cfg_if",
+            "package_key": "cfg-if-1.0.5",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "libc",
+            "package_key": "libc-0.2.191",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": "cfg(unix)",
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "std"
+        ]
       },
       "getrandom-0.4.3": {
         "runtime_dependencies": [
@@ -645,7 +862,9 @@
           }
         ],
         "build_dependencies": [],
-        "features": []
+        "features": [
+          "wasm_js"
+        ]
       },
       "glob-0.3.4": {
         "runtime_dependencies": [],
@@ -668,6 +887,25 @@
         "build_dependencies": [],
         "features": []
       },
+      "hashbrown-0.14.5": {
+        "runtime_dependencies": [
+          {
+            "name": "ahash",
+            "package_key": "ahash-0.8.16",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "ahash",
+          "inline-more"
+        ]
+      },
       "hashbrown-0.17.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -682,7 +920,7 @@
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -729,7 +967,7 @@
           "default"
         ]
       },
-      "iac-forge-0.2.1": {
+      "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f": {
         "runtime_dependencies": [
           {
             "name": "blake3",
@@ -819,13 +1057,15 @@
           "default"
         ]
       },
-      "iac-forge-cli-0.2.5": {
+      "iac-forge-cli-0.2.6": {
         "runtime_dependencies": [
           {
             "name": "ansible_forge",
-            "package_key": "ansible-forge-0.1.11",
+            "package_key": "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0",
             "kind": "normal",
-            "features": [],
+            "features": [
+              "surface"
+            ],
             "uses_default_features": true,
             "optional": true,
             "target": null,
@@ -905,7 +1145,7 @@
           },
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1037,6 +1277,58 @@
           "std"
         ]
       },
+      "is-macro-0.3.8": {
+        "runtime_dependencies": [
+          {
+            "name": "heck",
+            "package_key": "heck-0.5.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "proc_macro2",
+            "package_key": "proc-macro2-1.0.107",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "quote",
+            "package_key": "quote-1.0.47",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "syn",
+            "package_key": "syn-2.0.119",
+            "kind": "normal",
+            "features": [
+              "derive",
+              "extra-traits",
+              "fold",
+              "fold",
+              "full"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "is_terminal_polyfill-1.70.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -1044,7 +1336,32 @@
           "default"
         ]
       },
+      "itertools-0.11.0": {
+        "runtime_dependencies": [
+          {
+            "name": "either",
+            "package_key": "either-1.19.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "use_alloc",
+          "use_std"
+        ]
+      },
       "itoa-1.0.19": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "lalrpop-util-0.20.2": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -1057,6 +1374,249 @@
           "std"
         ]
       },
+      "libm-0.2.16": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "log-0.4.35": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "malachite-0.4.22": {
+        "runtime_dependencies": [
+          {
+            "name": "malachite_base",
+            "package_key": "malachite-base-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite_nz",
+            "package_key": "malachite-nz-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite_q",
+            "package_key": "malachite-q-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "malachite-nz",
+          "malachite-q",
+          "naturals_and_integers",
+          "rationals"
+        ]
+      },
+      "malachite-base-0.4.22": {
+        "runtime_dependencies": [
+          {
+            "name": "hashbrown",
+            "package_key": "hashbrown-0.14.5",
+            "kind": "normal",
+            "features": [
+              "ahash",
+              "inline-more"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "itertools",
+            "package_key": "itertools-0.11.0",
+            "kind": "normal",
+            "features": [
+              "use_alloc"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "libm",
+            "package_key": "libm-0.2.16",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "ryu",
+            "package_key": "ryu-1.0.23",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "malachite-bigint-0.2.3": {
+        "runtime_dependencies": [
+          {
+            "name": "derive_more",
+            "package_key": "derive_more-1.0.0",
+            "kind": "normal",
+            "features": [
+              "display",
+              "from",
+              "into"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite",
+            "package_key": "malachite-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "num_integer",
+            "package_key": "num-integer-0.1.47",
+            "kind": "normal",
+            "features": [
+              "i128"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "num_traits",
+            "package_key": "num-traits-0.2.19",
+            "kind": "normal",
+            "features": [
+              "i128"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "paste",
+            "package_key": "paste-1.0.15",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "malachite-nz-0.4.22": {
+        "runtime_dependencies": [
+          {
+            "name": "itertools",
+            "package_key": "itertools-0.11.0",
+            "kind": "normal",
+            "features": [
+              "use_alloc"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "libm",
+            "package_key": "libm-0.2.16",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite_base",
+            "package_key": "malachite-base-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "malachite-q-0.4.22": {
+        "runtime_dependencies": [
+          {
+            "name": "itertools",
+            "package_key": "itertools-0.11.0",
+            "kind": "normal",
+            "features": [
+              "use_alloc"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite_base",
+            "package_key": "malachite-base-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite_nz",
+            "package_key": "malachite-nz-0.4.22",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "meimei-0.1.1": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -1067,7 +1627,28 @@
         "build_dependencies": [],
         "features": [
           "alloc",
+          "default",
           "std"
+        ]
+      },
+      "num-integer-0.1.47": {
+        "runtime_dependencies": [
+          {
+            "name": "num_traits",
+            "package_key": "num-traits-0.2.19",
+            "kind": "normal",
+            "features": [
+              "i128"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "i128"
         ]
       },
       "num-traits-0.2.19": {
@@ -1084,13 +1665,18 @@
             "tree": "host"
           }
         ],
-        "features": []
+        "features": [
+          "default",
+          "i128",
+          "std"
+        ]
       },
       "once_cell-1.21.4": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": [
           "alloc",
+          "default",
           "race",
           "std"
         ]
@@ -1175,6 +1761,103 @@
         "build_dependencies": [],
         "features": []
       },
+      "paste-1.0.15": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "phf-0.11.3": {
+        "runtime_dependencies": [
+          {
+            "name": "phf_shared",
+            "package_key": "phf_shared-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "std"
+        ]
+      },
+      "phf_codegen-0.11.3": {
+        "runtime_dependencies": [
+          {
+            "name": "phf_generator",
+            "package_key": "phf_generator-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "phf_shared",
+            "package_key": "phf_shared-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "phf_generator-0.11.3": {
+        "runtime_dependencies": [
+          {
+            "name": "phf_shared",
+            "package_key": "phf_shared-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rand",
+            "package_key": "rand-0.8.8",
+            "kind": "normal",
+            "features": [
+              "small_rng"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "phf_shared-0.11.3": {
+        "runtime_dependencies": [
+          {
+            "name": "siphasher",
+            "package_key": "siphasher-1.0.4",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "std"
+        ]
+      },
       "pleme-io-takumi-0.1.6": {
         "runtime_dependencies": [
           {
@@ -1225,6 +1908,27 @@
         "build_dependencies": [],
         "features": []
       },
+      "ppv-lite86-0.2.21": {
+        "runtime_dependencies": [
+          {
+            "name": "zerocopy",
+            "package_key": "zerocopy-0.8.66",
+            "kind": "normal",
+            "features": [
+              "simd"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "simd",
+          "std"
+        ]
+      },
       "proc-macro2-1.0.107": {
         "runtime_dependencies": [
           {
@@ -1248,7 +1952,7 @@
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1299,6 +2003,399 @@
         "features": [
           "default",
           "proc-macro"
+        ]
+      },
+      "rand-0.8.8": {
+        "runtime_dependencies": [
+          {
+            "name": "libc",
+            "package_key": "libc-0.2.191",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": "cfg(unix)",
+            "tree": "target"
+          },
+          {
+            "name": "rand_chacha",
+            "package_key": "rand_chacha-0.3.1",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rand_core",
+            "package_key": "rand_core-0.6.4",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "alloc",
+          "default",
+          "getrandom",
+          "libc",
+          "rand_chacha",
+          "small_rng",
+          "std",
+          "std_rng"
+        ]
+      },
+      "rand_chacha-0.3.1": {
+        "runtime_dependencies": [
+          {
+            "name": "ppv_lite86",
+            "package_key": "ppv-lite86-0.2.21",
+            "kind": "normal",
+            "features": [
+              "simd"
+            ],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rand_core",
+            "package_key": "rand_core-0.6.4",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "std"
+        ]
+      },
+      "rand_core-0.6.4": {
+        "runtime_dependencies": [
+          {
+            "name": "getrandom",
+            "package_key": "getrandom-0.2.17",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "alloc",
+          "getrandom",
+          "std"
+        ]
+      },
+      "rustc-hash-1.1.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "std"
+        ]
+      },
+      "rustpython-ast-0.4.0": {
+        "runtime_dependencies": [
+          {
+            "name": "is_macro",
+            "package_key": "is-macro-0.3.8",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "malachite_bigint",
+            "package_key": "malachite-bigint-0.2.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rustpython_parser_core",
+            "package_key": "rustpython-parser-core-0.4.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "static_assertions",
+            "package_key": "static_assertions-1.1.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "fold",
+          "location",
+          "malachite-bigint"
+        ]
+      },
+      "rustpython-parser-0.4.0": {
+        "runtime_dependencies": [
+          {
+            "name": "is_macro",
+            "package_key": "is-macro-0.3.8",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "itertools",
+            "package_key": "itertools-0.11.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "lalrpop_util",
+            "package_key": "lalrpop-util-0.20.2",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "log",
+            "package_key": "log-0.4.35",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "malachite_bigint",
+            "package_key": "malachite-bigint-0.2.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "num_traits",
+            "package_key": "num-traits-0.2.19",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "phf",
+            "package_key": "phf-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rustc_hash",
+            "package_key": "rustc-hash-1.1.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rustpython_ast",
+            "package_key": "rustpython-ast-0.4.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rustpython_parser_core",
+            "package_key": "rustpython-parser-core-0.4.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unic_emoji_char",
+            "package_key": "unic-emoji-char-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unic_ucd_ident",
+            "package_key": "unic-ucd-ident-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unicode_names2",
+            "package_key": "unicode_names2-1.3.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [
+          {
+            "name": "anyhow",
+            "package_key": "anyhow-1.0.105",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "phf_codegen",
+            "package_key": "phf_codegen-0.11.3",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "tiny_keccak",
+            "package_key": "tiny-keccak-2.0.2",
+            "kind": "build",
+            "features": [
+              "sha3"
+            ],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
+        "features": [
+          "default",
+          "location",
+          "malachite-bigint"
+        ]
+      },
+      "rustpython-parser-core-0.4.0": {
+        "runtime_dependencies": [
+          {
+            "name": "is_macro",
+            "package_key": "is-macro-0.3.8",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          },
+          {
+            "name": "memchr",
+            "package_key": "memchr-2.8.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rustpython_parser_vendored",
+            "package_key": "rustpython-parser-vendored-0.4.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "location"
+        ]
+      },
+      "rustpython-parser-vendored-0.4.0": {
+        "runtime_dependencies": [
+          {
+            "name": "memchr",
+            "package_key": "memchr-2.8.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "once_cell",
+            "package_key": "once_cell-1.21.4",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default"
         ]
       },
       "rustversion-1.0.23": {
@@ -1574,6 +2671,62 @@
           "std"
         ]
       },
+      "serde_yaml-0.9.34+deprecated": {
+        "runtime_dependencies": [
+          {
+            "name": "indexmap",
+            "package_key": "indexmap-2.14.2",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "itoa",
+            "package_key": "itoa-1.0.19",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "ryu",
+            "package_key": "ryu-1.0.23",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "serde",
+            "package_key": "serde-1.0.229",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unsafe_libyaml",
+            "package_key": "unsafe-libyaml-0.2.11",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "shlex-2.0.1": {
         "runtime_dependencies": [],
         "build_dependencies": [],
@@ -1582,11 +2735,24 @@
           "std"
         ]
       },
+      "siphasher-1.0.4": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "std"
+        ]
+      },
+      "static_assertions-1.1.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
       "steampipe-forge-0.1.8": {
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1624,6 +2790,52 @@
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
+      },
+      "syn-2.0.119": {
+        "runtime_dependencies": [
+          {
+            "name": "proc_macro2",
+            "package_key": "proc-macro2-1.0.107",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "quote",
+            "package_key": "quote-1.0.47",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unicode_ident",
+            "package_key": "unicode-ident-1.0.27",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "clone-impls",
+          "default",
+          "derive",
+          "extra-traits",
+          "fold",
+          "full",
+          "parsing",
+          "printing",
+          "proc-macro"
+        ]
       },
       "syn-3.0.10": {
         "runtime_dependencies": [
@@ -1744,7 +2956,7 @@
           },
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.1",
+            "package_key": "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1885,6 +3097,25 @@
         "build_dependencies": [],
         "features": []
       },
+      "tiny-keccak-2.0.2": {
+        "runtime_dependencies": [
+          {
+            "name": "crunchy",
+            "package_key": "crunchy-0.2.4",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "sha3"
+        ]
+      },
       "toml-1.2.3+spec-1.1.0": {
         "runtime_dependencies": [
           {
@@ -2014,7 +3245,225 @@
           "std"
         ]
       },
+      "unic-char-property-0.9.0": {
+        "runtime_dependencies": [
+          {
+            "name": "unic_char_range",
+            "package_key": "unic-char-range-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "unic-char-range-0.9.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default"
+        ]
+      },
+      "unic-common-0.9.0": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default"
+        ]
+      },
+      "unic-emoji-char-0.9.0": {
+        "runtime_dependencies": [
+          {
+            "name": "unic_char_property",
+            "package_key": "unic-char-property-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unic_char_range",
+            "package_key": "unic-char-range-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unic_ucd_version",
+            "package_key": "unic-ucd-version-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
+      "unic-ucd-ident-0.9.0": {
+        "runtime_dependencies": [
+          {
+            "name": "unic_char_property",
+            "package_key": "unic-char-property-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unic_char_range",
+            "package_key": "unic-char-range-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "unic_ucd_version",
+            "package_key": "unic-ucd-version-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default",
+          "xid"
+        ]
+      },
+      "unic-ucd-version-0.9.0": {
+        "runtime_dependencies": [
+          {
+            "name": "unic_common",
+            "package_key": "unic-common-0.9.0",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": []
+      },
       "unicode-ident-1.0.27": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
+      "unicode-width-0.2.3": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "cjk",
+          "default"
+        ]
+      },
+      "unicode-xid-0.2.6": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "default"
+        ]
+      },
+      "unicode_names2-1.3.0": {
+        "runtime_dependencies": [
+          {
+            "name": "phf",
+            "package_key": "phf-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": false,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [
+          {
+            "name": "unicode_names2_generator",
+            "package_key": "unicode_names2_generator-1.3.0",
+            "kind": "build",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "host"
+          }
+        ],
+        "features": [
+          "default"
+        ]
+      },
+      "unicode_names2_generator-1.3.0": {
+        "runtime_dependencies": [
+          {
+            "name": "getopts",
+            "package_key": "getopts-0.2.24",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "log",
+            "package_key": "log-0.4.35",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "phf_codegen",
+            "package_key": "phf_codegen-0.11.3",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "rand",
+            "package_key": "rand-0.8.8",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          }
+        ],
+        "build_dependencies": [],
+        "features": [
+          "default"
+        ]
+      },
+      "unsafe-libyaml-0.2.11": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
@@ -2031,10 +3480,22 @@
           "default"
         ]
       },
+      "version_check-0.9.5": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": []
+      },
       "winnow-1.0.5": {
         "runtime_dependencies": [],
         "build_dependencies": [],
         "features": []
+      },
+      "zerocopy-0.8.66": {
+        "runtime_dependencies": [],
+        "build_dependencies": [],
+        "features": [
+          "simd"
+        ]
       },
       "zmij-1.0.23": {
         "runtime_dependencies": [],
@@ -3093,7 +4554,11 @@
     }
   },
   "per_crate": {
-    "ansible-forge-0.1.11": {
+    "ahash-0.8.16": {
+      "edition": "2018",
+      "build_script": "build.rs"
+    },
+    "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": {
       "edition": "2024"
     },
     "anstream-1.0.0": {
@@ -3107,6 +4572,10 @@
     },
     "anstyle-query-1.1.5": {
       "edition": "2021"
+    },
+    "anyhow-1.0.105": {
+      "edition": "2021",
+      "build_script": "build.rs"
     },
     "arrayvec-0.7.9": {
       "edition": "2018"
@@ -3168,6 +4637,20 @@
     "crossplane-forge-0.1.4": {
       "edition": "2024"
     },
+    "crunchy-0.2.4": {
+      "edition": "2021",
+      "build_script": "build.rs"
+    },
+    "derive_more-1.0.0": {
+      "edition": "2021"
+    },
+    "derive_more-impl-1.0.0": {
+      "edition": "2021",
+      "proc_macro": true
+    },
+    "either-1.19.0": {
+      "edition": "2021"
+    },
     "equivalent-1.0.3": {
       "edition": "2015"
     },
@@ -3180,6 +4663,12 @@
     "find-msvc-tools-0.1.16": {
       "edition": "2021"
     },
+    "getopts-0.2.24": {
+      "edition": "2021"
+    },
+    "getrandom-0.2.17": {
+      "edition": "2018"
+    },
     "getrandom-0.4.3": {
       "edition": "2024",
       "build_script": "build.rs"
@@ -3190,6 +4679,9 @@
     "go-synthesizer-0.1.2": {
       "edition": "2024"
     },
+    "hashbrown-0.14.5": {
+      "edition": "2021"
+    },
     "hashbrown-0.17.2": {
       "edition": "2024"
     },
@@ -3199,10 +4691,10 @@
     "helm-forge-0.1.5": {
       "edition": "2024"
     },
-    "iac-forge-0.2.1": {
+    "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f": {
       "edition": "2024"
     },
-    "iac-forge-cli-0.2.5": {
+    "iac-forge-cli-0.2.6": {
       "edition": "2024",
       "binaries": [
         {
@@ -3217,24 +4709,78 @@
     "indexmap-2.14.2": {
       "edition": "2024"
     },
+    "is-macro-0.3.8": {
+      "edition": "2018",
+      "proc_macro": true
+    },
     "is_terminal_polyfill-1.70.2": {
       "edition": "2021"
     },
+    "itertools-0.11.0": {
+      "edition": "2018"
+    },
     "itoa-1.0.19": {
+      "edition": "2021"
+    },
+    "lalrpop-util-0.20.2": {
       "edition": "2021"
     },
     "libc-0.2.191": {
       "edition": "2021",
       "build_script": "build.rs"
     },
+    "libm-0.2.16": {
+      "edition": "2021",
+      "build_script": "build.rs"
+    },
     "linux-raw-sys-0.12.1": {
       "edition": "2021"
+    },
+    "log-0.4.35": {
+      "edition": "2021"
+    },
+    "malachite-0.4.22": {
+      "edition": "2021"
+    },
+    "malachite-base-0.4.22": {
+      "edition": "2021",
+      "binaries": [
+        {
+          "name": "malachite_base_main",
+          "path": "src/bin.rs"
+        }
+      ]
+    },
+    "malachite-bigint-0.2.3": {
+      "edition": "2021"
+    },
+    "malachite-nz-0.4.22": {
+      "edition": "2021",
+      "build_script": "build.rs",
+      "binaries": [
+        {
+          "name": "malachite_nz_main",
+          "path": "src/bin.rs"
+        }
+      ]
+    },
+    "malachite-q-0.4.22": {
+      "edition": "2021",
+      "binaries": [
+        {
+          "name": "malachite_q_main",
+          "path": "src/bin.rs"
+        }
+      ]
     },
     "meimei-0.1.1": {
       "edition": "2024"
     },
     "memchr-2.8.3": {
       "edition": "2021"
+    },
+    "num-integer-0.1.47": {
+      "edition": "2018"
     },
     "num-traits-0.2.19": {
       "edition": "2021",
@@ -3246,8 +4792,34 @@
     "openapi-forge-0.1.10": {
       "edition": "2024"
     },
+    "paste-1.0.15": {
+      "edition": "2018",
+      "proc_macro": true,
+      "build_script": "build.rs"
+    },
+    "phf-0.11.3": {
+      "edition": "2021"
+    },
+    "phf_codegen-0.11.3": {
+      "edition": "2021"
+    },
+    "phf_generator-0.11.3": {
+      "edition": "2021",
+      "binaries": [
+        {
+          "name": "gen_hash_test",
+          "path": "src/bin/gen_hash_test.rs"
+        }
+      ]
+    },
+    "phf_shared-0.11.3": {
+      "edition": "2021"
+    },
     "pleme-io-takumi-0.1.6": {
       "edition": "2024"
+    },
+    "ppv-lite86-0.2.21": {
+      "edition": "2021"
     },
     "proc-macro2-1.0.107": {
       "edition": "2021",
@@ -3260,9 +4832,34 @@
       "edition": "2021",
       "build_script": "build.rs"
     },
+    "rand-0.8.8": {
+      "edition": "2018"
+    },
+    "rand_chacha-0.3.1": {
+      "edition": "2018"
+    },
+    "rand_core-0.6.4": {
+      "edition": "2018"
+    },
+    "rustc-hash-1.1.0": {
+      "edition": "2015"
+    },
     "rustix-1.1.6": {
       "edition": "2021",
       "build_script": "build.rs"
+    },
+    "rustpython-ast-0.4.0": {
+      "edition": "2021"
+    },
+    "rustpython-parser-0.4.0": {
+      "edition": "2021",
+      "build_script": "build.rs"
+    },
+    "rustpython-parser-core-0.4.0": {
+      "edition": "2021"
+    },
+    "rustpython-parser-vendored-0.4.0": {
+      "edition": "2021"
     },
     "rustversion-1.0.23": {
       "edition": "2018",
@@ -3297,14 +4894,26 @@
     "serde_spanned-1.1.3": {
       "edition": "2024"
     },
+    "serde_yaml-0.9.34+deprecated": {
+      "edition": "2021"
+    },
     "shlex-2.0.1": {
       "edition": "2018"
+    },
+    "siphasher-1.0.4": {
+      "edition": "2018"
+    },
+    "static_assertions-1.1.0": {
+      "edition": "2015"
     },
     "steampipe-forge-0.1.8": {
       "edition": "2024"
     },
     "strsim-0.11.1": {
       "edition": "2015"
+    },
+    "syn-2.0.119": {
+      "edition": "2021"
     },
     "syn-3.0.10": {
       "edition": "2021"
@@ -3326,6 +4935,10 @@
       "edition": "2021",
       "proc_macro": true
     },
+    "tiny-keccak-2.0.2": {
+      "edition": "2018",
+      "build_script": "build.rs"
+    },
     "toml-1.2.3+spec-1.1.0": {
       "edition": "2024"
     },
@@ -3338,8 +4951,52 @@
     "toml_writer-1.2.0+spec-1.1.0": {
       "edition": "2024"
     },
+    "unic-char-property-0.9.0": {
+      "edition": "2018"
+    },
+    "unic-char-range-0.9.0": {
+      "edition": "2018"
+    },
+    "unic-common-0.9.0": {
+      "edition": "2018"
+    },
+    "unic-emoji-char-0.9.0": {
+      "edition": "2018"
+    },
+    "unic-ucd-ident-0.9.0": {
+      "edition": "2018"
+    },
+    "unic-ucd-version-0.9.0": {
+      "edition": "2018"
+    },
     "unicode-ident-1.0.27": {
       "edition": "2021"
+    },
+    "unicode-width-0.2.3": {
+      "edition": "2021"
+    },
+    "unicode-xid-0.2.6": {
+      "edition": "2015"
+    },
+    "unicode_names2-1.3.0": {
+      "edition": "2018",
+      "build_script": "build.rs"
+    },
+    "unicode_names2_generator-1.3.0": {
+      "edition": "2018"
+    },
+    "unsafe-libyaml-0.2.11": {
+      "edition": "2021",
+      "binaries": [
+        {
+          "name": "run-emitter-test-suite",
+          "path": "src/bin/run-emitter-test-suite.rs"
+        },
+        {
+          "name": "run-parser-test-suite",
+          "path": "src/bin/run-parser-test-suite.rs"
+        }
+      ]
     },
     "unsafe-libyaml-norway-0.2.15": {
       "edition": "2021",
@@ -3357,14 +5014,24 @@
     "utf8parse-0.2.2": {
       "edition": "2018"
     },
+    "version_check-0.9.5": {
+      "edition": "2015"
+    },
     "winnow-1.0.5": {
       "edition": "2021"
+    },
+    "zerocopy-0.8.66": {
+      "edition": "2021",
+      "build_script": "build.rs"
     },
     "zmij-1.0.23": {
       "edition": "2021",
       "build_script": "build.rs"
     }
   },
-  "git_nar_sha256": {},
+  "git_nar_sha256": {
+    "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": "sha256-LARp8ZwzsQM+THqQrxOItBCvI+tXuAhK88JL9dsdmRI=",
+    "iac-forge-0.2.3-e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f": "sha256-cSCk3YBU01v66fimvR6tKZNwZ+gpq91VBuHmtLb+e/w="
+  },
   "flake_metadata": {}
 }

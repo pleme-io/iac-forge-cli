@@ -424,13 +424,18 @@ fn render_for_backend(
             #[cfg(feature = "ansible")]
             {
                 let _ = (api, spec_path, provider_spec, resource_files, output_dir, warn);
-                render_via_backend(
-                    &ansible_forge::AnsibleBackend::new(),
+                let backend = ansible_forge::AnsibleBackend::new();
+                let mut files = render_via_backend(
+                    &backend,
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                )
+                )?;
+                for artifact in backend.generate_provider_with_actions(iac_provider, iac_resources, iac_data_sources, iac_actions)? {
+                    files.insert(PathBuf::from(&artifact.path), artifact.content.into_bytes());
+                }
+                Ok(files)
             }
             #[cfg(not(feature = "ansible"))]
             {

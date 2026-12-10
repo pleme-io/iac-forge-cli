@@ -7,5 +7,6 @@ pub mod notify;
 pub mod post_validate;
 pub mod scaffold;
 pub mod surface;
+pub mod surface_gate;
 pub mod sync;
 pub mod validate;

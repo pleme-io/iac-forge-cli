@@ -1,6 +1,6 @@
 [package]
 name = "iac-forge-cli"
-version = "0.2.5"
+version = "0.2.6"
 edition = "2024"
 rust-version = "1.89.0"
 description = "Unified CLI for generating IaC providers from OpenAPI specs"
@@ -33,11 +33,11 @@ helm = ["dep:helm-forge"]
 
 [dependencies]
 openapi-forge = "0.1.10"
-iac-forge = "0.2.1"
+iac-forge = "0.2.3"
 terraform-forge = { version = "0.1.7", optional = true }
 pulumi-forge = { version = "0.1.8", optional = true }
 crossplane-forge = { version = "0.1.4", optional = true }
-ansible-forge = { version = "0.1.11", optional = true }
+ansible-forge = { version = "0.1.14", optional = true, features = ["surface"] }
 steampipe-forge = { version = "0.1.8", optional = true }
 helm-forge = { version = "0.1.5", optional = true }
 blake3 = "1.8"
@@ -51,6 +51,10 @@ glob = "0.3"
 
 [dev-dependencies]
 tempfile = "3"
+
+[patch.crates-io]
+iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f" }
+ansible-forge = { git = "https://github.com/pleme-io/ansible-forge", rev = "558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0" }
 
 [profile.release]
 codegen-units = 1
