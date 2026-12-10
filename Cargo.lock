@@ -27,7 +27,7 @@ dependencies = [
 [[package]]
 name = "ansible-forge"
 version = "0.1.14"
-source = "git+https://github.com/pleme-io/ansible-forge?rev=558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0#558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0"
+source = "git+https://github.com/pleme-io/ansible-forge?rev=6670df469f59470ddfdefedbd2a12262736a4e6f#6670df469f59470ddfdefedbd2a12262736a4e6f"
 dependencies = [
  "iac-forge",
  "rustpython-parser",
@@ -241,8 +241,7 @@ dependencies = [
 [[package]]
 name = "crossplane-forge"
 version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6bc3a42302c2daa8c638c094d62577db925bb40cb99f1ee0bb91658680b4499"
+source = "git+https://github.com/pleme-io/crossplane-forge?rev=cdc1dd0a04ac01f7eeff43a34dcda47062281d20#cdc1dd0a04ac01f7eeff43a34dcda47062281d20"
 dependencies = [
  "go-synthesizer",
  "iac-forge",
@@ -410,8 +409,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "helm-forge"
 version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d5e3f588adc2c1f1f11cf6a9c197cd34f175d8f82af45f0dd0a5f7075310ddf2"
+source = "git+https://github.com/pleme-io/helm-forge?rev=b62561b67f44a113b062094af5da6c4324718319#b62561b67f44a113b062094af5da6c4324718319"
 dependencies = [
  "iac-forge",
  "serde",
@@ -422,7 +420,7 @@ dependencies = [
 [[package]]
 name = "iac-forge"
 version = "0.2.3"
-source = "git+https://github.com/pleme-io/iac-forge?rev=c4e5ba758643d64236422d36ca50d6b6468c7b00#c4e5ba758643d64236422d36ca50d6b6468c7b00"
+source = "git+https://github.com/pleme-io/iac-forge?rev=49eac9625e12cfa211454509dd7a5e9ccbbf4510#49eac9625e12cfa211454509dd7a5e9ccbbf4510"
 dependencies = [
  "blake3",
  "meimei",
@@ -1023,8 +1021,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "steampipe-forge"
 version = "0.1.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94a077e2c273764d1300e1e03bb10f736e8789bdfd35bf332876e58922f56d21"
+source = "git+https://github.com/pleme-io/steampipe-forge?rev=3a0113bf0747e53fdd10ecd7a80e007d918e7cfb#3a0113bf0747e53fdd10ecd7a80e007d918e7cfb"
 dependencies = [
  "iac-forge",
  "serde",
@@ -1081,8 +1078,7 @@ dependencies = [
 [[package]]
 name = "terraform-forge"
 version = "0.1.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88ed94f5534c53625555d51cca18ded81a3e7172e8e1e0acd92137dcfd866e23"
+source = "git+https://github.com/pleme-io/terraform-forge?rev=6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b#6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b"
 dependencies = [
  "go-synthesizer",
  "iac-forge",

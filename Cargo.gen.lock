@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "9919c8d2fdfc84b1abdebce31c46116a6e276067eaf1865ad193684050edd3a7",
+  "cargo_lock_sha256": "63b379df38dbbd118cac19017fe96fc18d43c33e7621bf16a8880e162c540b1f",
   "manifest_sha256": {
-    "Cargo.toml": "53bd1685d31889eecd6bae1a36872cb0cec7b69a0c7ebbe87bbd99f70c9a5e27"
+    "Cargo.toml": "1f0842190a01ed0d2e9bee6fac13b8fc6e84ee48f3450e2d9aa1a713dcb2a01c"
   },
   "target_resolves": {
     "base": {
@@ -57,11 +57,11 @@
         ],
         "features": []
       },
-      "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": {
+      "ansible-forge-0.1.14-6670df469f59470ddfdefedbd2a12262736a4e6f": {
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -497,7 +497,7 @@
           "std"
         ]
       },
-      "crossplane-forge-0.1.4": {
+      "crossplane-forge-0.1.4-cdc1dd0a04ac01f7eeff43a34dcda47062281d20": {
         "runtime_dependencies": [
           {
             "name": "go_synthesizer",
@@ -511,7 +511,7 @@
           },
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -916,11 +916,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "helm-forge-0.1.5": {
+      "helm-forge-0.1.5-b62561b67f44a113b062094af5da6c4324718319": {
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -967,7 +967,7 @@
           "default"
         ]
       },
-      "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00": {
+      "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510": {
         "runtime_dependencies": [
           {
             "name": "blake3",
@@ -1061,7 +1061,7 @@
         "runtime_dependencies": [
           {
             "name": "ansible_forge",
-            "package_key": "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0",
+            "package_key": "ansible-forge-0.1.14-6670df469f59470ddfdefedbd2a12262736a4e6f",
             "kind": "normal",
             "features": [
               "surface"
@@ -1115,7 +1115,7 @@
           },
           {
             "name": "crossplane_forge",
-            "package_key": "crossplane-forge-0.1.4",
+            "package_key": "crossplane-forge-0.1.4-cdc1dd0a04ac01f7eeff43a34dcda47062281d20",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1135,7 +1135,7 @@
           },
           {
             "name": "helm_forge",
-            "package_key": "helm-forge-0.1.5",
+            "package_key": "helm-forge-0.1.5-b62561b67f44a113b062094af5da6c4324718319",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1145,7 +1145,7 @@
           },
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1217,7 +1217,7 @@
           },
           {
             "name": "steampipe_forge",
-            "package_key": "steampipe-forge-0.1.8",
+            "package_key": "steampipe-forge-0.1.8-3a0113bf0747e53fdd10ecd7a80e007d918e7cfb",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1227,7 +1227,7 @@
           },
           {
             "name": "terraform_forge",
-            "package_key": "terraform-forge-0.1.7",
+            "package_key": "terraform-forge-0.1.7-6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1972,7 +1972,7 @@
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2768,11 +2768,11 @@
         "build_dependencies": [],
         "features": []
       },
-      "steampipe-forge-0.1.8": {
+      "steampipe-forge-0.1.8-3a0113bf0747e53fdd10ecd7a80e007d918e7cfb": {
         "runtime_dependencies": [
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2962,7 +2962,7 @@
           "getrandom"
         ]
       },
-      "terraform-forge-0.1.7": {
+      "terraform-forge-0.1.7-6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b": {
         "runtime_dependencies": [
           {
             "name": "go_synthesizer",
@@ -2976,7 +2976,7 @@
           },
           {
             "name": "iac_forge",
-            "package_key": "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00",
+            "package_key": "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -4578,7 +4578,7 @@
       "edition": "2018",
       "build_script": "build.rs"
     },
-    "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": {
+    "ansible-forge-0.1.14-6670df469f59470ddfdefedbd2a12262736a4e6f": {
       "edition": "2024"
     },
     "anstream-1.0.0": {
@@ -4654,7 +4654,7 @@
     "cpufeatures-0.3.1": {
       "edition": "2024"
     },
-    "crossplane-forge-0.1.4": {
+    "crossplane-forge-0.1.4-cdc1dd0a04ac01f7eeff43a34dcda47062281d20": {
       "edition": "2024"
     },
     "crunchy-0.2.4": {
@@ -4708,10 +4708,10 @@
     "heck-0.5.0": {
       "edition": "2021"
     },
-    "helm-forge-0.1.5": {
+    "helm-forge-0.1.5-b62561b67f44a113b062094af5da6c4324718319": {
       "edition": "2024"
     },
-    "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00": {
+    "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510": {
       "edition": "2024"
     },
     "iac-forge-cli-0.2.6": {
@@ -4926,7 +4926,7 @@
     "static_assertions-1.1.0": {
       "edition": "2015"
     },
-    "steampipe-forge-0.1.8": {
+    "steampipe-forge-0.1.8-3a0113bf0747e53fdd10ecd7a80e007d918e7cfb": {
       "edition": "2024"
     },
     "strsim-0.11.1": {
@@ -4944,7 +4944,7 @@
     "tempfile-3.27.0": {
       "edition": "2021"
     },
-    "terraform-forge-0.1.7": {
+    "terraform-forge-0.1.7-6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b": {
       "edition": "2024"
     },
     "thiserror-2.0.21": {
@@ -5050,10 +5050,14 @@
     }
   },
   "git_nar_sha256": {
-    "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": "sha256-LARp8ZwzsQM+THqQrxOItBCvI+tXuAhK88JL9dsdmRI=",
-    "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00": "sha256-++9sX/SQtgn1i0hzrGFv4Sh4GKBuoOsi93U1JBGxv18=",
+    "ansible-forge-0.1.14-6670df469f59470ddfdefedbd2a12262736a4e6f": "sha256-vYhH4Wxn3GidWTSqZnEAUXfyVsN4fyhXWYIit0DrE4Q=",
+    "crossplane-forge-0.1.4-cdc1dd0a04ac01f7eeff43a34dcda47062281d20": "sha256-kjnW0Uz9C6tmi+AJr23Eel4GmZ94jEjxTHfGrg839cc=",
+    "helm-forge-0.1.5-b62561b67f44a113b062094af5da6c4324718319": "sha256-19q9scVdYpqz5ahXhWPl72DE4z/jFhr6mQvCkvRskvg=",
+    "iac-forge-0.2.3-49eac9625e12cfa211454509dd7a5e9ccbbf4510": "sha256-NhG54VaAvKsp5b7/jMOWHnZsGmL67BGmIgIGgxkWJis=",
     "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d": "sha256-RKFcGxZxDk8Yl/v6sXSExZjFUF5lxs4F4xymtS09D08=",
-    "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60": "sha256-T1vxRfxiskE4heBtN0a4oHXSxlISvB4Iewtx0BcCRX0="
+    "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60": "sha256-T1vxRfxiskE4heBtN0a4oHXSxlISvB4Iewtx0BcCRX0=",
+    "steampipe-forge-0.1.8-3a0113bf0747e53fdd10ecd7a80e007d918e7cfb": "sha256-Yxg80XNGic+yBjP15k9WZIoTQxqUYdGsp3MUSdGQoMI=",
+    "terraform-forge-0.1.7-6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b": "sha256-KylacfjuR7zWfIS9EWyCrHx6LAua9cBkbuNOcJ+l6/s="
   },
   "flake_metadata": {}
 }

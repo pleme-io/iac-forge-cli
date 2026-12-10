@@ -55,8 +55,12 @@ glob = "0.3"
 tempfile = "3"
 
 [patch.crates-io]
-iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "c4e5ba758643d64236422d36ca50d6b6468c7b00" }
-ansible-forge = { git = "https://github.com/pleme-io/ansible-forge", rev = "558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0" }
+iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "49eac9625e12cfa211454509dd7a5e9ccbbf4510" }
+ansible-forge = { git = "https://github.com/pleme-io/ansible-forge", rev = "6670df469f59470ddfdefedbd2a12262736a4e6f" }
+terraform-forge = { git = "https://github.com/pleme-io/terraform-forge", rev = "6bc7c7d3dd68dd7780cdd4db22890bc1de249b2b" }
+crossplane-forge = { git = "https://github.com/pleme-io/crossplane-forge", rev = "cdc1dd0a04ac01f7eeff43a34dcda47062281d20" }
+steampipe-forge = { git = "https://github.com/pleme-io/steampipe-forge", rev = "3a0113bf0747e53fdd10ecd7a80e007d918e7cfb" }
+helm-forge = { git = "https://github.com/pleme-io/helm-forge", rev = "b62561b67f44a113b062094af5da6c4324718319" }
 sekkei = { git = "https://github.com/pleme-io/sekkei", rev = "7aa73eac2b6405fca0afea37fe5f48892d3fda60" }
 pleme-io-takumi = { git = "https://github.com/pleme-io/takumi", rev = "d43b566f4a720dfea0dee58a5b2f58a561ce337d" }
 

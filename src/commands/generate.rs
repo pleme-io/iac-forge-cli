@@ -1063,6 +1063,86 @@ components:
         assert!(result.is_ok(), "diff failed: {:?}", result.err());
     }
 
+    fn noop_render(backend: &BackendChoice, spec_text: &str) -> Vec<(PathBuf, String)> {
+        let dir = TempDir::new().unwrap();
+        let spec_path = dir.path().join("spec.yaml");
+        fs::write(&spec_path, spec_text).unwrap();
+        let provider_path = write_provider_toml(dir.path());
+        let resources_dir = dir.path().join("resources");
+        fs::create_dir_all(&resources_dir).unwrap();
+        fs::write(resources_dir.join("widget.toml"), iac_forge::testing::noop::RESOURCE_TOML).unwrap();
+        let output_dir = dir.path().join("out");
+        let result = run(backend, &spec_path, &resources_dir, &output_dir, Some(&provider_path), None);
+        assert!(result.is_ok(), "{backend} generate failed: {:?}", result.err());
+        glob::glob(&format!("{}/**/*", output_dir.display()))
+            .unwrap()
+            .filter_map(Result::ok)
+            .filter(|p| p.is_file())
+            .filter_map(|p| fs::read_to_string(&p).ok().map(|c| (p, c)))
+            .collect()
+    }
+
+    fn noop_backends() -> Vec<BackendChoice> {
+        vec![
+            #[cfg(feature = "terraform")]
+            BackendChoice::Terraform,
+            #[cfg(feature = "crossplane")]
+            BackendChoice::Crossplane,
+            #[cfg(feature = "ansible")]
+            BackendChoice::Ansible,
+            #[cfg(feature = "steampipe")]
+            BackendChoice::Steampipe,
+            #[cfg(feature = "helm")]
+            BackendChoice::Helm,
+        ]
+    }
+
+    #[test]
+    fn noop_marker_reaches_every_backend_through_generate() {
+        let note = iac_forge::testing::noop::NOTE;
+        for backend in noop_backends() {
+            let carried = noop_render(&backend, &iac_forge::testing::noop::carried_spec_text());
+            assert!(
+                carried.iter().any(|(_, c)| c.contains(note)),
+                "{backend}: no file carries the deprecation note"
+            );
+            let old = noop_render(&backend, &iac_forge::testing::noop::old_spec_text());
+            assert!(
+                old.iter().all(|(_, c)| !c.contains(note)),
+                "{backend}: a spec without removals renders a deprecation"
+            );
+        }
+    }
+
+    #[cfg(feature = "terraform")]
+    #[test]
+    fn noop_marker_terraform_generate_keeps_deprecates_and_never_sends() {
+        let resource = |files: &[(PathBuf, String)]| {
+            files
+                .iter()
+                .find(|(p, _)| p.ends_with("resources/resource_acme_widget.go"))
+                .map(|(_, c)| c.clone())
+                .expect("resource_acme_widget.go")
+        };
+        let carried = resource(&noop_render(
+            &BackendChoice::Terraform,
+            &iac_forge::testing::noop::carried_spec_text(),
+        ));
+        assert!(carried.contains("\"legacy_mode\": schema.StringAttribute{"));
+        assert!(carried.contains(&format!(
+            "DeprecationMessage: \"{}\",",
+            iac_forge::testing::noop::message()
+        )));
+        assert!(!carried.contains("body.SetLegacyMode("));
+        assert!(!carried.contains(iac_forge::testing::noop::NOOP_READ_PATH));
+        let old = resource(&noop_render(
+            &BackendChoice::Terraform,
+            &iac_forge::testing::noop::old_spec_text(),
+        ));
+        assert!(!old.contains("DeprecationMessage"));
+        assert!(old.contains("body.SetLegacyMode("));
+    }
+
     #[test]
     fn generate_with_pulumi_backend() {
         let dir = TempDir::new().unwrap();
