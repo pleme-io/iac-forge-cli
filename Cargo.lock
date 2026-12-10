@@ -422,7 +422,7 @@ dependencies = [
 [[package]]
 name = "iac-forge"
 version = "0.2.3"
-source = "git+https://github.com/pleme-io/iac-forge?rev=e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f#e3bba7c39bf8352d3e9035d4d043ee2bc2db7c6f"
+source = "git+https://github.com/pleme-io/iac-forge?rev=c4e5ba758643d64236422d36ca50d6b6468c7b00#c4e5ba758643d64236422d36ca50d6b6468c7b00"
 dependencies = [
  "blake3",
  "meimei",
