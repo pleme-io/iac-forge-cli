@@ -376,7 +376,7 @@ fn main() {
             process::exit(code);
         }
         Commands::Check { args } => {
-            let receipt = commands::surface::check(&args.inputs(true), args.lock.as_deref());
+            let receipt = commands::generation_lock::check(&args.inputs(true), args.lock.as_deref());
             match serde_json::to_string(&receipt) {
                 Ok(json) => println!("{json}"),
                 Err(e) => {

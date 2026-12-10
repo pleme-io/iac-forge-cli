@@ -10,7 +10,7 @@ use iac_forge::{
 use openapi_forge::Spec;
 
 use crate::BackendChoice;
-use crate::commands::surface::{self, Files, Row};
+use crate::commands::generation_lock::{self, Files, Row};
 #[cfg(feature = "terraform")]
 use crate::helpers_template;
 
@@ -77,7 +77,7 @@ pub fn run_locked(
     fs::create_dir_all(output_dir)?;
 
     if let Some(lock_path) = lock_path {
-        if let Some(previous) = surface::Lock::read(lock_path)? {
+        if let Some(previous) = generation_lock::Lock::read(lock_path)? {
             let current: std::collections::BTreeSet<PathBuf> = rendered.files.keys().cloned().collect();
             for stale in previous.paths().difference(&current).filter(|p| !inputs.seams.contains(p)) {
                 let path = output_dir.join(stale);
@@ -99,7 +99,7 @@ pub fn run_locked(
     }
 
     if let Some(lock_path) = lock_path {
-        let lock = surface::Lock::new(rendered.rows.clone());
+        let lock = generation_lock::Lock::new(rendered.rows.clone());
         fs::write(lock_path, lock.to_bytes()?)?;
         println!("  {} {}", "=>".blue().bold(), lock_path.display());
     }
@@ -256,7 +256,7 @@ pub fn render(inputs: &Inputs<'_>) -> Result<Rendered, Box<dyn std::error::Error
     let spec_name = spec_path
         .file_name()
         .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
-    let spec_hash = surface::blake3_hex(&spec_bytes);
+    let spec_hash = generation_lock::blake3_hex(&spec_bytes);
 
     let backends = match inputs.backend {
         BackendChoice::Terraform => vec![BackendChoice::Terraform],
@@ -317,7 +317,7 @@ pub fn render(inputs: &Inputs<'_>) -> Result<Rendered, Box<dyn std::error::Error
                 continue;
             }
             let bytes = if inputs.stamp {
-                surface::stamp(&path, &bytes)
+                generation_lock::stamp(&path, &bytes)
             } else {
                 bytes
             };
@@ -1483,20 +1483,20 @@ id_field = "name"
         let b = BackendChoice::Steampipe;
         let i = inputs(&b, &spec, &res, &out, &provider);
         run_locked(&i, Some(&lock)).unwrap();
-        let receipt = surface::check(&i, Some(&lock));
+        let receipt = generation_lock::check(&i, Some(&lock));
         assert_eq!(receipt.outcome.exit_code(), 0, "{receipt:?}");
         assert!(receipt.checked > 0);
         let first = fs::read(&lock).unwrap();
         run_locked(&i, Some(&lock)).unwrap();
         assert_eq!(fs::read(&lock).unwrap(), first);
-        let parsed: surface::Lock = serde_json::from_slice(&first).unwrap();
+        let parsed: generation_lock::Lock = serde_json::from_slice(&first).unwrap();
         assert_eq!(parsed.generator.version, env!("CARGO_PKG_VERSION"));
         assert_eq!(parsed.rows[0].spec.name, "spec.yaml");
         assert_eq!(parsed.rows[0].ir.len(), 64);
         for (path, _) in &parsed.rows[0].files {
             if path.ends_with(".go") {
                 let text = fs::read_to_string(out.join(path)).unwrap();
-                assert!(text.starts_with(&format!("// {}", surface::marker())), "{path}");
+                assert!(text.starts_with(&format!("// {}", generation_lock::marker())), "{path}");
             }
         }
     }
@@ -1508,12 +1508,12 @@ id_field = "name"
         let b = BackendChoice::Steampipe;
         let i = inputs(&b, &spec, &res, &out, &provider);
         run_locked(&i, Some(&lock)).unwrap();
-        let parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        let parsed: generation_lock::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
         let victim = parsed.rows[0].files.keys().next().unwrap().clone();
         let mut bytes = fs::read(out.join(&victim)).unwrap();
         bytes.push(b'\n');
         fs::write(out.join(&victim), bytes).unwrap();
-        let receipt = surface::check(&i, Some(&lock));
+        let receipt = generation_lock::check(&i, Some(&lock));
         assert_eq!(receipt.outcome.exit_code(), 1);
         assert_eq!(receipt.changed, vec![victim]);
     }
@@ -1525,18 +1525,18 @@ id_field = "name"
         let b = BackendChoice::Steampipe;
         let i = inputs(&b, &spec, &res, &out, &provider);
         run_locked(&i, Some(&lock)).unwrap();
-        let mut parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        let mut parsed: generation_lock::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
         parsed.rows[0].files.insert("gone.go".into(), "0".repeat(64));
         fs::write(out.join("gone.go"), "package gone\n").unwrap();
         fs::write(&lock, parsed.to_bytes().unwrap()).unwrap();
-        let receipt = surface::check(&i, Some(&lock));
+        let receipt = generation_lock::check(&i, Some(&lock));
         assert_eq!(receipt.outcome.exit_code(), 1);
         assert_eq!(receipt.stale, vec!["gone.go".to_string()]);
         assert_eq!(receipt.lock, "drift");
         run_locked(&i, Some(&lock)).unwrap();
         assert!(!out.join("gone.go").exists(), "generate removes files its previous lock owned");
         fs::remove_file(&lock).unwrap();
-        let receipt = surface::check(&i, Some(&lock));
+        let receipt = generation_lock::check(&i, Some(&lock));
         assert_eq!(receipt.outcome.exit_code(), 1);
         assert_eq!(receipt.lock, "missing");
     }
@@ -1547,7 +1547,7 @@ id_field = "name"
         let (_, provider, res, out, lock) = locked_fixture(dir.path());
         let missing = dir.path().join("absent.yaml");
         let b = BackendChoice::Steampipe;
-        let receipt = surface::check(&inputs(&b, &missing, &res, &out, &provider), Some(&lock));
+        let receipt = generation_lock::check(&inputs(&b, &missing, &res, &out, &provider), Some(&lock));
         assert_eq!(receipt.outcome.exit_code(), 2);
         assert!(receipt.error.is_some());
     }
@@ -1582,9 +1582,9 @@ id_field = "name"
         fs::write(out.join(&seam), "hand owned\n").unwrap();
         run_locked(&i, Some(&lock)).unwrap();
         assert_eq!(fs::read_to_string(out.join(&seam)).unwrap(), "hand owned\n");
-        let receipt = surface::check(&i, Some(&lock));
+        let receipt = generation_lock::check(&i, Some(&lock));
         assert_eq!(receipt.outcome.exit_code(), 0, "{receipt:?}");
-        let parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        let parsed: generation_lock::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
         assert_eq!(parsed.rows[0].seams, vec![seam.to_string_lossy().into_owned()]);
         assert!(!parsed.rows[0].files.contains_key(&seam.to_string_lossy().into_owned()));
     }
@@ -1595,15 +1595,15 @@ id_field = "name"
         let (spec, provider, res, out, lock) = locked_fixture(dir.path());
         let b = BackendChoice::Steampipe;
         run_locked(&inputs(&b, &spec, &res, &out, &provider), Some(&lock)).unwrap();
-        let parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        let parsed: generation_lock::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
         let seam = PathBuf::from(parsed.rows[0].files.keys().next().unwrap());
         fs::write(out.join(&seam), "hand owned\n").unwrap();
         let seams = vec![seam.clone()];
         let mut i = inputs(&b, &spec, &res, &out, &provider);
         i.seams = &seams;
-        assert_eq!(surface::check(&i, Some(&lock)).stale, Vec::<String>::new());
+        assert_eq!(generation_lock::check(&i, Some(&lock)).stale, Vec::<String>::new());
         run_locked(&i, Some(&lock)).unwrap();
         assert_eq!(fs::read_to_string(out.join(&seam)).unwrap(), "hand owned\n");
-        assert_eq!(surface::check(&i, Some(&lock)).outcome.exit_code(), 0);
+        assert_eq!(generation_lock::check(&i, Some(&lock)).outcome.exit_code(), 0);
     }
 }
