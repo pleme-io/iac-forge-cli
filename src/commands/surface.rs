@@ -278,7 +278,7 @@ pub fn compare(inputs: &Inputs<'_>, lock_path: Option<&Path>) -> Result<Receipt,
                 let committed = fs::read(path)?;
                 if let Ok(previous) = serde_json::from_slice::<Lock>(&committed) {
                     for p in previous.paths() {
-                        if !rendered.files.contains_key(&p) && inputs.output_dir.join(&p).exists() {
+                        if !rendered.files.contains_key(&p) && !inputs.seams.contains(&p) && inputs.output_dir.join(&p).exists() {
                             stale.push(key(&p));
                         }
                     }

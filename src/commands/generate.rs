@@ -79,7 +79,7 @@ pub fn run_locked(
     if let Some(lock_path) = lock_path {
         if let Some(previous) = surface::Lock::read(lock_path)? {
             let current: std::collections::BTreeSet<PathBuf> = rendered.files.keys().cloned().collect();
-            for stale in previous.paths().difference(&current) {
+            for stale in previous.paths().difference(&current).filter(|p| !inputs.seams.contains(p)) {
                 let path = output_dir.join(stale);
                 if path.exists() {
                     fs::remove_file(&path)?;
@@ -1582,5 +1582,23 @@ id_field = "name"
         let parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
         assert_eq!(parsed.rows[0].seams, vec![seam.to_string_lossy().into_owned()]);
         assert!(!parsed.rows[0].files.contains_key(&seam.to_string_lossy().into_owned()));
+    }
+
+    #[test]
+    fn a_path_that_becomes_a_seam_is_kept_on_disk() {
+        let dir = TempDir::new().unwrap();
+        let (spec, provider, res, out, lock) = locked_fixture(dir.path());
+        let b = BackendChoice::Steampipe;
+        run_locked(&inputs(&b, &spec, &res, &out, &provider), Some(&lock)).unwrap();
+        let parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        let seam = PathBuf::from(parsed.rows[0].files.keys().next().unwrap());
+        fs::write(out.join(&seam), "hand owned\n").unwrap();
+        let seams = vec![seam.clone()];
+        let mut i = inputs(&b, &spec, &res, &out, &provider);
+        i.seams = &seams;
+        assert_eq!(surface::check(&i, Some(&lock)).stale, Vec::<String>::new());
+        run_locked(&i, Some(&lock)).unwrap();
+        assert_eq!(fs::read_to_string(out.join(&seam)).unwrap(), "hand owned\n");
+        assert_eq!(surface::check(&i, Some(&lock)).outcome.exit_code(), 0);
     }
 }
