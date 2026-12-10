@@ -97,6 +97,10 @@ struct SurfaceArgs {
     /// Generation lock to write (generate) or verify (check): spec hash, IR hash, generator and output hashes
     #[arg(long)]
     lock: Option<PathBuf>,
+
+    /// A rendered path the consumer owns (repeatable): never written, never compared, named in the lock
+    #[arg(long)]
+    seam: Vec<PathBuf>,
 }
 
 impl SurfaceArgs {
@@ -109,6 +113,7 @@ impl SurfaceArgs {
             provider_path: self.provider.as_deref(),
             data_sources_dir: self.data_sources.as_deref(),
             stamp: self.stamp,
+            seams: &self.seam,
             quiet,
         }
     }

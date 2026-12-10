@@ -353,7 +353,7 @@ dependencies = [
 
 [[package]]
 name = "iac-forge-cli"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "ansible-forge",
  "blake3",

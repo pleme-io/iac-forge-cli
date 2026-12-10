@@ -115,6 +115,8 @@ pub struct Row {
     pub ir: String,
     pub output: String,
     pub files: BTreeMap<String, String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub seams: Vec<String>,
 }
 
 fn key(path: &Path) -> String {
@@ -143,7 +145,15 @@ impl Row {
             ir,
             output: hasher.finalize().to_hex().to_string(),
             files: hashes,
+            seams: Vec::new(),
         }
+    }
+
+    #[must_use]
+    pub fn with_seams(mut self, seams: &[PathBuf]) -> Self {
+        self.seams = seams.iter().map(|p| key(p)).collect();
+        self.seams.sort();
+        self
     }
 }
 

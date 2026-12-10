@@ -6,13 +6,15 @@
   src,
   lock ? "iac-forge.lock",
   manifest ? "forge-gen.toml",
+  seams ? [ ],
 }:
 let
   inherit (pkgs) lib;
   system = pkgs.stdenv.hostPlatform.system;
   bin = "${iac-forge-cli.packages.${system}.default}/bin/iac-forge";
   spec = (builtins.fromTOML (builtins.readFile "${source}/${manifest}")).spec.path;
-  args = lib.escapeShellArgs [
+  args = lib.escapeShellArgs (
+  [
     "--backend"
     backend
     "--spec"
@@ -22,7 +24,12 @@ let
     "--provider"
     "${source}/provider.toml"
     "--stamp"
-  ];
+  ]
+  ++ lib.concatMap (seam: [
+    "--seam"
+    seam
+  ]) seams
+  );
   generate = pkgs.writeShellApplication {
     name = "iac-forge-generate-${backend}";
     text = ''exec ${bin} generate ${args} --output . --lock ${lock} "$@"'';
