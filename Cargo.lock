@@ -448,7 +448,9 @@ dependencies = [
  "helm-forge",
  "iac-forge",
  "openapi-forge",
+ "pleme-io-takumi",
  "pulumi-forge",
+ "sekkei",
  "serde",
  "serde_json",
  "steampipe-forge",
@@ -734,9 +736,8 @@ checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 
 [[package]]
 name = "pleme-io-takumi"
-version = "0.1.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f62dde6433e76e0c4a8bc1919dadc74d8fa5679107217851a6aac72416556538"
+version = "0.1.7"
+source = "git+https://github.com/pleme-io/takumi?rev=d43b566f4a720dfea0dee58a5b2f58a561ce337d#d43b566f4a720dfea0dee58a5b2f58a561ce337d"
 dependencies = [
  "indexmap",
  "sekkei",
@@ -908,9 +909,8 @@ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "sekkei"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5d0101ba01060b127d14d61dbf7f7394ad86dbf5c70fc7fd6fcb98ae14d919c"
+version = "0.2.3"
+source = "git+https://github.com/pleme-io/sekkei?rev=7aa73eac2b6405fca0afea37fe5f48892d3fda60#7aa73eac2b6405fca0afea37fe5f48892d3fda60"
 dependencies = [
  "serde",
  "serde_json",

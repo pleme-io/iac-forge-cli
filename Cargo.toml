@@ -34,6 +34,8 @@ helm = ["dep:helm-forge"]
 [dependencies]
 openapi-forge = "0.1.10"
 iac-forge = "0.2.3"
+sekkei = "0.2.3"
+takumi = { package = "pleme-io-takumi", version = "0.1.7" }
 terraform-forge = { version = "0.1.7", optional = true }
 pulumi-forge = { version = "0.1.8", optional = true }
 crossplane-forge = { version = "0.1.4", optional = true }
@@ -55,6 +57,8 @@ tempfile = "3"
 [patch.crates-io]
 iac-forge = { git = "https://github.com/pleme-io/iac-forge", rev = "c4e5ba758643d64236422d36ca50d6b6468c7b00" }
 ansible-forge = { git = "https://github.com/pleme-io/ansible-forge", rev = "558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0" }
+sekkei = { git = "https://github.com/pleme-io/sekkei", rev = "7aa73eac2b6405fca0afea37fe5f48892d3fda60" }
+pleme-io-takumi = { git = "https://github.com/pleme-io/takumi", rev = "d43b566f4a720dfea0dee58a5b2f58a561ce337d" }
 
 [profile.release]
 codegen-units = 1

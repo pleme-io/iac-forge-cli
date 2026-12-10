@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "cargo_lock_sha256": "756372863d50b93e74d364d04049fdfa371bc424f2849e863a99b56bb6031a4b",
+  "cargo_lock_sha256": "9919c8d2fdfc84b1abdebce31c46116a6e276067eaf1865ad193684050edd3a7",
   "manifest_sha256": {
-    "Cargo.toml": "37e7cfce0b98fae06dccca9459eec58b59898ab49d0d567c3914d7f9f5058d9e"
+    "Cargo.toml": "53bd1685d31889eecd6bae1a36872cb0cec7b69a0c7ebbe87bbd99f70c9a5e27"
   },
   "target_resolves": {
     "base": {
@@ -1001,7 +1001,7 @@
           },
           {
             "name": "takumi",
-            "package_key": "pleme-io-takumi-0.1.6",
+            "package_key": "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1164,12 +1164,32 @@
             "tree": "target"
           },
           {
+            "name": "takumi",
+            "package_key": "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
+            "target": null,
+            "tree": "target"
+          },
+          {
             "name": "pulumi_forge",
             "package_key": "pulumi-forge-0.1.8",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
             "optional": true,
+            "target": null,
+            "tree": "target"
+          },
+          {
+            "name": "sekkei",
+            "package_key": "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60",
+            "kind": "normal",
+            "features": [],
+            "uses_default_features": true,
+            "optional": false,
             "target": null,
             "tree": "target"
           },
@@ -1697,7 +1717,7 @@
           },
           {
             "name": "takumi",
-            "package_key": "pleme-io-takumi-0.1.6",
+            "package_key": "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1707,7 +1727,7 @@
           },
           {
             "name": "sekkei",
-            "package_key": "sekkei-0.2.2",
+            "package_key": "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -1858,7 +1878,7 @@
           "std"
         ]
       },
-      "pleme-io-takumi-0.1.6": {
+      "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d": {
         "runtime_dependencies": [
           {
             "name": "indexmap",
@@ -1874,7 +1894,7 @@
           },
           {
             "name": "sekkei",
-            "package_key": "sekkei-0.2.2",
+            "package_key": "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60",
             "kind": "normal",
             "features": [],
             "uses_default_features": true,
@@ -2408,7 +2428,7 @@
         "build_dependencies": [],
         "features": []
       },
-      "sekkei-0.2.2": {
+      "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60": {
         "runtime_dependencies": [
           {
             "name": "serde",
@@ -4815,7 +4835,7 @@
     "phf_shared-0.11.3": {
       "edition": "2021"
     },
-    "pleme-io-takumi-0.1.6": {
+    "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d": {
       "edition": "2024"
     },
     "ppv-lite86-0.2.21": {
@@ -4869,7 +4889,7 @@
     "ryu-1.0.23": {
       "edition": "2021"
     },
-    "sekkei-0.2.2": {
+    "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60": {
       "edition": "2024"
     },
     "serde-1.0.229": {
@@ -5031,7 +5051,9 @@
   },
   "git_nar_sha256": {
     "ansible-forge-0.1.14-558e27ba146e8a63fbcf6a03d4d2e698b5a1b7d0": "sha256-LARp8ZwzsQM+THqQrxOItBCvI+tXuAhK88JL9dsdmRI=",
-    "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00": "sha256-++9sX/SQtgn1i0hzrGFv4Sh4GKBuoOsi93U1JBGxv18="
+    "iac-forge-0.2.3-c4e5ba758643d64236422d36ca50d6b6468c7b00": "sha256-++9sX/SQtgn1i0hzrGFv4Sh4GKBuoOsi93U1JBGxv18=",
+    "pleme-io-takumi-0.1.7-d43b566f4a720dfea0dee58a5b2f58a561ce337d": "sha256-RKFcGxZxDk8Yl/v6sXSExZjFUF5lxs4F4xymtS09D08=",
+    "sekkei-0.2.3-7aa73eac2b6405fca0afea37fe5f48892d3fda60": "sha256-T1vxRfxiskE4heBtN0a4oHXSxlISvB4Iewtx0BcCRX0="
   },
   "flake_metadata": {}
 }

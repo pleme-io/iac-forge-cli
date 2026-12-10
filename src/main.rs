@@ -149,6 +149,20 @@ impl SurfaceArgs {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Emit the TEOM-IR parts: takumi's resolved spec under an overlay, the catalog's families and provider
+    TeomIr {
+        #[arg(long)]
+        spec: PathBuf,
+        #[arg(long)]
+        overlay: Option<PathBuf>,
+        #[arg(long)]
+        catalog: PathBuf,
+        #[arg(long)]
+        group_by: Option<String>,
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
+
     /// Generate IaC provider code from resource specs
     Generate {
         #[command(flatten)]
@@ -336,6 +350,9 @@ fn main() {
     let cli = Cli::parse();
 
     let result = match cli.command {
+        Commands::TeomIr { spec, overlay, catalog, group_by, output } => {
+            commands::teom_ir::run(&spec, overlay.as_deref(), &catalog, group_by.as_deref(), output.as_deref())
+        }
         Commands::Generate { args } => commands::generate::run_locked(&args.inputs(false), args.lock.as_deref()),
         Commands::Surface { command } => {
             let (json, code) = match command {

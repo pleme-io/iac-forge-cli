@@ -9,4 +9,5 @@ pub mod scaffold;
 pub mod surface;
 pub mod surface_gate;
 pub mod sync;
+pub mod teom_ir;
 pub mod validate;
