@@ -1,6 +1,6 @@
 [package]
 name = "iac-forge-cli"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 rust-version = "1.89.0"
 description = "Unified CLI for generating IaC providers from OpenAPI specs"
@@ -40,6 +40,7 @@ crossplane-forge = { version = "0.1.4", optional = true }
 ansible-forge = { version = "0.1.11", optional = true }
 steampipe-forge = { version = "0.1.8", optional = true }
 helm-forge = { version = "0.1.5", optional = true }
+blake3 = "1.8"
 chrono = "0.4"
 clap = { version = "4", features = ["derive"] }
 colored = "3"

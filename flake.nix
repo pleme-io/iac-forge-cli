@@ -5,7 +5,10 @@
   # reconstructed to the full BuildSpec in pure Nix) — no crate2nix, no Cargo.nix.
   inputs.substrate.url = "github:pleme-io/substrate";
 
-  outputs = { substrate, ... }: substrate.rust.service {
-    src = ./.;
-  };
+  outputs =
+    { self, substrate, ... }:
+    substrate.rust.service { src = ./.; }
+    // {
+      lib.surface = import ./nix/surface.nix { iac-forge-cli = self; };
+    };
 }

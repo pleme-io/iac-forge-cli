@@ -1,7 +1,8 @@
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use colored::Colorize;
+use iac_forge::sexpr::{SExpr, ToSExpr};
 use iac_forge::{
     Backend, DataSourceSpec, ProviderSpec, ResourceSpec, resolve_action, resolve_data_source,
     resolve_provider, resolve_resource,
@@ -9,8 +10,28 @@ use iac_forge::{
 use openapi_forge::Spec;
 
 use crate::BackendChoice;
+use crate::commands::surface::{self, Files, Row};
 #[cfg(feature = "terraform")]
 use crate::helpers_template;
+
+pub struct Inputs<'a> {
+    pub backend: &'a BackendChoice,
+    pub spec_path: &'a Path,
+    pub resources_dir: &'a Path,
+    pub output_dir: &'a Path,
+    pub provider_path: Option<&'a Path>,
+    pub data_sources_dir: Option<&'a Path>,
+    pub stamp: bool,
+    pub quiet: bool,
+}
+
+pub struct Rendered {
+    pub files: Files,
+    pub rows: Vec<Row>,
+    pub resource_count: usize,
+    pub data_source_count: usize,
+    pub action_count: usize,
+}
 
 /// Run the generate command for the given backend.
 ///
@@ -25,14 +46,111 @@ pub fn run(
     provider_path: Option<&Path>,
     data_sources_dir: Option<&Path>,
 ) -> Result<(), Box<dyn std::error::Error>> {
+    run_locked(
+        &Inputs {
+            backend,
+            spec_path,
+            resources_dir,
+            output_dir,
+            provider_path,
+            data_sources_dir,
+            stamp: false,
+            quiet: false,
+        },
+        None,
+    )
+}
+
+/// Generate, write every rendered file, and write the generation lock when one is named.
+///
+/// # Errors
+///
+/// Returns an error if rendering fails or a file cannot be written.
+pub fn run_locked(
+    inputs: &Inputs<'_>,
+    lock_path: Option<&Path>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let rendered = render(inputs)?;
+    let output_dir = inputs.output_dir;
+    fs::create_dir_all(output_dir)?;
+
+    if let Some(lock_path) = lock_path {
+        if let Some(previous) = surface::Lock::read(lock_path)? {
+            let current: std::collections::BTreeSet<PathBuf> = rendered.files.keys().cloned().collect();
+            for stale in previous.paths().difference(&current) {
+                let path = output_dir.join(stale);
+                if path.exists() {
+                    fs::remove_file(&path)?;
+                    println!("  {} {}", "-x".yellow(), stale.display());
+                }
+            }
+        }
+    }
+
+    for (rel, bytes) in &rendered.files {
+        let out_path = output_dir.join(rel);
+        if let Some(parent) = out_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::write(&out_path, bytes)?;
+        println!("  {} {}", "->".green(), rel.display());
+    }
+
+    if let Some(lock_path) = lock_path {
+        let lock = surface::Lock::new(rendered.rows.clone());
+        fs::write(lock_path, lock.to_bytes()?)?;
+        println!("  {} {}", "=>".blue().bold(), lock_path.display());
+    }
+
+    let ds_msg = if rendered.data_source_count == 0 {
+        String::new()
+    } else {
+        format!(" + {} data source(s)", rendered.data_source_count)
+    };
+    let action_msg = if rendered.action_count == 0 {
+        String::new()
+    } else {
+        format!(" + {} action(s)", rendered.action_count)
+    };
     println!(
+        "\n{} Generated artifacts for {} resource(s){ds_msg}{action_msg} with backend: {}",
+        "done".green().bold(),
+        rendered.resource_count,
+        inputs.backend,
+    );
+
+    Ok(())
+}
+
+/// Render every artifact in memory, keyed by its path relative to the output directory.
+///
+/// # Errors
+///
+/// Returns an error if spec loading, resolution, or code generation fails.
+pub fn render(inputs: &Inputs<'_>) -> Result<Rendered, Box<dyn std::error::Error>> {
+    let quiet = inputs.quiet;
+    let spec_path = inputs.spec_path;
+    let resources_dir = inputs.resources_dir;
+    let say = |msg: String| {
+        if !quiet {
+            println!("{msg}");
+        }
+    };
+    let warn = |msg: String| {
+        if !quiet {
+            eprintln!("{msg}");
+        }
+    };
+
+    say(format!(
         "{} Loading OpenAPI spec from {}",
         "=>".blue().bold(),
         spec_path.display()
-    );
+    ));
+    let spec_bytes = fs::read(spec_path)?;
     let api = Spec::load(spec_path)?;
 
-    let provider_spec = if let Some(p) = provider_path {
+    let provider_spec = if let Some(p) = inputs.provider_path {
         ProviderSpec::load(p)?
     } else {
         let provider_toml = resources_dir
@@ -49,15 +167,12 @@ pub fn run(
     let iac_provider = resolve_provider(&provider_spec);
 
     let resource_files = find_toml_files(resources_dir)?;
-    println!(
+    say(format!(
         "{} Found {} resource specs",
         "=>".blue().bold(),
         resource_files.len()
-    );
+    ));
 
-    // Resolve all resources to platform-independent IR. Action-style specs
-    // (kind = "action") branch into iac_actions; the existing CRUD path is
-    // unchanged.
     let mut iac_resources = Vec::new();
     let mut iac_actions = Vec::new();
     let mut skipped = 0;
@@ -66,7 +181,7 @@ pub fn run(
         let resource = ResourceSpec::load(file)?;
 
         if let Err(e) = resource.validate(&api) {
-            eprintln!("{} {}: {e}", "warning:".yellow().bold(), file.display());
+            warn(format!("{} {}: {e}", "warning:".yellow().bold(), file.display()));
             skipped += 1;
             continue;
         }
@@ -74,11 +189,11 @@ pub fn run(
         if resource.is_action() {
             match resolve_action(&resource, &api, &provider_spec.defaults) {
                 Ok(iac_action) => {
-                    println!("  {} Resolved action {}", "->".green(), iac_action.name);
+                    say(format!("  {} Resolved action {}", "->".green(), iac_action.name));
                     iac_actions.push(iac_action);
                 }
                 Err(e) => {
-                    eprintln!("{} {}: {e}", "warning:".yellow().bold(), file.display());
+                    warn(format!("{} {}: {e}", "warning:".yellow().bold(), file.display()));
                     skipped += 1;
                 }
             }
@@ -87,50 +202,61 @@ pub fn run(
 
         match resolve_resource(&resource, &api, &provider_spec.defaults) {
             Ok(iac_resource) => {
-                println!("  {} Resolved {}", "->".green(), iac_resource.name);
+                say(format!("  {} Resolved {}", "->".green(), iac_resource.name));
                 iac_resources.push(iac_resource);
             }
             Err(e) => {
-                eprintln!("{} {}: {e}", "warning:".yellow().bold(), file.display());
+                warn(format!("{} {}: {e}", "warning:".yellow().bold(), file.display()));
                 skipped += 1;
             }
         }
     }
 
     if skipped > 0 {
-        eprintln!(
+        warn(format!(
             "{} {skipped} resource(s) skipped due to validation/resolution errors",
             "warning:".yellow().bold()
-        );
+        ));
     }
 
-    // Load and resolve data sources (if directory provided)
     let mut iac_data_sources = Vec::new();
-    if let Some(ds_dir) = data_sources_dir {
+    if let Some(ds_dir) = inputs.data_sources_dir {
         if ds_dir.exists() {
             let ds_files = find_toml_files(ds_dir)?;
-            println!(
+            say(format!(
                 "{} Found {} data source specs",
                 "=>".blue().bold(),
                 ds_files.len()
-            );
+            ));
             for file in &ds_files {
                 let ds_spec = DataSourceSpec::load(file)?;
                 match resolve_data_source(&ds_spec, &api, &provider_spec.defaults) {
                     Ok(ds) => {
-                        println!("  {} Resolved data source {}", "->".green(), ds.name);
+                        say(format!("  {} Resolved data source {}", "->".green(), ds.name));
                         iac_data_sources.push(ds);
                     }
                     Err(e) => {
-                        eprintln!("{} {}: {e}", "warning:".yellow().bold(), file.display());
+                        warn(format!("{} {}: {e}", "warning:".yellow().bold(), file.display()));
                     }
                 }
             }
         }
     }
 
-    // Dispatch to the appropriate backend(s)
-    let backends = match backend {
+    let ir_hash = SExpr::List(vec![
+        iac_provider.to_sexpr(),
+        SExpr::List(iac_resources.iter().map(ToSExpr::to_sexpr).collect()),
+        SExpr::List(iac_data_sources.iter().map(ToSExpr::to_sexpr).collect()),
+        SExpr::List(iac_actions.iter().map(ToSExpr::to_sexpr).collect()),
+    ])
+    .content_hash()
+    .to_hex();
+    let spec_name = spec_path
+        .file_name()
+        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+    let spec_hash = surface::blake3_hex(&spec_bytes);
+
+    let backends = match inputs.backend {
         BackendChoice::Terraform => vec![BackendChoice::Terraform],
         BackendChoice::Pulumi => vec![BackendChoice::Pulumi],
         BackendChoice::Crossplane => vec![BackendChoice::Crossplane],
@@ -138,34 +264,35 @@ pub fn run(
         BackendChoice::Pangea => vec![BackendChoice::Pangea],
         BackendChoice::Steampipe => vec![BackendChoice::Steampipe],
         BackendChoice::Helm => vec![BackendChoice::Helm],
-        BackendChoice::All => {
-            let mut v = Vec::new();
-            v.push(BackendChoice::Terraform);
-            v.push(BackendChoice::Pulumi);
-            v.push(BackendChoice::Crossplane);
-            v.push(BackendChoice::Ansible);
-            v.push(BackendChoice::Pangea);
-            v.push(BackendChoice::Steampipe);
-            v.push(BackendChoice::Helm);
-            v
-        }
+        BackendChoice::All => vec![
+            BackendChoice::Terraform,
+            BackendChoice::Pulumi,
+            BackendChoice::Crossplane,
+            BackendChoice::Ansible,
+            BackendChoice::Pangea,
+            BackendChoice::Steampipe,
+            BackendChoice::Helm,
+        ],
     };
 
+    let mut files = Files::new();
+    let mut rows = Vec::new();
+
     for target in &backends {
-        let target_dir = if matches!(backend, BackendChoice::All) {
-            output_dir.join(target.to_string())
+        let prefix = if matches!(inputs.backend, BackendChoice::All) {
+            PathBuf::from(target.to_string())
         } else {
-            output_dir.to_path_buf()
+            PathBuf::new()
         };
 
-        println!(
+        say(format!(
             "\n{} Generating {} artifacts in {}",
             "=>".blue().bold(),
             target,
-            target_dir.display()
-        );
+            inputs.output_dir.join(&prefix).display()
+        ));
 
-        generate_for_backend(
+        let target_files = render_for_backend(
             target,
             &api,
             spec_path,
@@ -175,31 +302,41 @@ pub fn run(
             &iac_data_sources,
             &iac_actions,
             &resource_files,
-            &target_dir,
+            &inputs.output_dir.join(&prefix),
+            &warn,
         )?;
+
+        let mut row_files = Files::new();
+        for (rel, bytes) in target_files {
+            let path = prefix.join(&rel);
+            let bytes = if inputs.stamp {
+                surface::stamp(&path, &bytes)
+            } else {
+                bytes
+            };
+            row_files.insert(path, bytes);
+        }
+        rows.push(Row::new(
+            target.to_string(),
+            spec_name.clone(),
+            spec_hash.clone(),
+            ir_hash.clone(),
+            &row_files,
+        ));
+        files.extend(row_files);
     }
 
-    let ds_msg = if iac_data_sources.is_empty() {
-        String::new()
-    } else {
-        format!(" + {} data source(s)", iac_data_sources.len())
-    };
-    let action_msg = if iac_actions.is_empty() {
-        String::new()
-    } else {
-        format!(" + {} action(s)", iac_actions.len())
-    };
-    println!(
-        "\n{} Generated artifacts for {} resource(s){ds_msg}{action_msg} with backend: {}",
-        "done".green().bold(),
-        iac_resources.len(),
-        backend,
-    );
-
-    Ok(())
+    Ok(Rendered {
+        files,
+        rows,
+        resource_count: iac_resources.len(),
+        data_source_count: iac_data_sources.len(),
+        action_count: iac_actions.len(),
+    })
 }
 
-fn generate_for_backend(
+#[allow(clippy::too_many_arguments)]
+fn render_for_backend(
     backend: &BackendChoice,
     api: &Spec,
     spec_path: &Path,
@@ -208,154 +345,143 @@ fn generate_for_backend(
     iac_resources: &[iac_forge::IacResource],
     iac_data_sources: &[iac_forge::IacDataSource],
     iac_actions: &[iac_forge::IacAction],
-    resource_files: &[std::path::PathBuf],
+    resource_files: &[PathBuf],
     output_dir: &Path,
-) -> Result<(), Box<dyn std::error::Error>> {
+    warn: &dyn Fn(String),
+) -> Result<Files, Box<dyn std::error::Error>> {
     match backend {
         BackendChoice::Terraform => {
             #[cfg(feature = "terraform")]
             {
-                // Terraform path doesn't model actions yet; warn and skip.
                 if !iac_actions.is_empty() {
-                    eprintln!(
+                    warn(format!(
                         "{} terraform backend: skipping {} action(s) (no action codegen yet)",
                         "warning:".yellow().bold(),
                         iac_actions.len()
-                    );
+                    ));
                 }
-                generate_terraform(api, provider_spec, iac_provider, iac_resources, iac_data_sources, resource_files, output_dir)
+                render_terraform(api, provider_spec, iac_data_sources, resource_files, output_dir, warn)
             }
             #[cfg(not(feature = "terraform"))]
             {
-                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("terraform backend not compiled in — enable the 'terraform' feature".into())
             }
         }
         BackendChoice::Pulumi => {
             #[cfg(feature = "pulumi")]
             {
-                let _ = (api, provider_spec, resource_files);
-                generate_via_backend(
+                let _ = (api, spec_path, provider_spec, resource_files, output_dir, warn);
+                render_via_backend(
                     &pulumi_forge::PulumiBackend::new(),
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                    output_dir,
                 )
             }
             #[cfg(not(feature = "pulumi"))]
             {
-                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("pulumi backend not yet available — pulumi-forge crate pending".into())
             }
         }
         BackendChoice::Crossplane => {
             #[cfg(feature = "crossplane")]
             {
-                let _ = (api, provider_spec, resource_files);
-                // M6.4 — load OpenAPI body schemas so the controller
-                // emitter can filter forProvider field pushes by
-                // SDK-name+type match. Failure is non-fatal: fall
-                // back to identifier+token-only bodies (substrate
-                // still compiles cleanly without the broad walk).
+                let _ = (api, provider_spec, resource_files, output_dir);
                 let body_sigs = match crossplane_forge::body_signatures::BodySigMap::from_openapi_json_path(spec_path) {
                     Ok(map) => Some(std::sync::Arc::new(map)),
                     Err(e) => {
-                        eprintln!("warning: M6.4 body signature load failed ({e}); falling back to opt-in mode");
+                        warn(format!("warning: M6.4 body signature load failed ({e}); falling back to opt-in mode"));
                         None
                     }
                 };
                 let backend = crossplane_forge::CrossplaneBackend::default()
                     .with_body_sigs(body_sigs);
-                generate_via_backend(
+                render_via_backend(
                     &backend,
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                    output_dir,
                 )
             }
             #[cfg(not(feature = "crossplane"))]
             {
-                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("crossplane backend not yet available — crossplane-forge crate pending".into())
             }
         }
         BackendChoice::Ansible => {
             #[cfg(feature = "ansible")]
             {
-                let _ = (api, provider_spec, resource_files);
-                generate_via_backend(
+                let _ = (api, spec_path, provider_spec, resource_files, output_dir, warn);
+                render_via_backend(
                     &ansible_forge::AnsibleBackend::new(),
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                    output_dir,
                 )
             }
             #[cfg(not(feature = "ansible"))]
             {
-                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("ansible backend not yet available — ansible-forge crate pending".into())
             }
         }
         BackendChoice::Pangea => {
             #[cfg(feature = "pangea")]
             {
-                let _ = (api, provider_spec, resource_files);
-                generate_via_backend(
+                let _ = (api, spec_path, provider_spec, resource_files, output_dir, warn);
+                render_via_backend(
                     &pangea_forge::PangeaBackend,
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                    output_dir,
                 )
             }
             #[cfg(not(feature = "pangea"))]
             {
-                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("pangea backend not yet available — pangea-forge crate pending".into())
             }
         }
         BackendChoice::Steampipe => {
             #[cfg(feature = "steampipe")]
             {
-                let _ = (api, provider_spec, resource_files);
-                generate_via_backend(
+                let _ = (api, spec_path, provider_spec, resource_files, output_dir, warn);
+                render_via_backend(
                     &steampipe_forge::SteampipeBackend,
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                    output_dir,
                 )
             }
             #[cfg(not(feature = "steampipe"))]
             {
-                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("steampipe backend not compiled in — enable the 'steampipe' feature".into())
             }
         }
         BackendChoice::Helm => {
             #[cfg(feature = "helm")]
             {
-                let _ = (api, provider_spec, resource_files);
-                generate_via_backend(
+                let _ = (api, spec_path, provider_spec, resource_files, output_dir, warn);
+                render_via_backend(
                     &helm_forge::HelmBackend::default(),
                     iac_provider,
                     iac_resources,
                     iac_data_sources,
                     iac_actions,
-                    output_dir,
                 )
             }
             #[cfg(not(feature = "helm"))]
             {
-                let _ = (api, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir);
+                let _ = (api, spec_path, provider_spec, iac_provider, iac_resources, iac_data_sources, iac_actions, resource_files, output_dir, warn);
                 Err("helm backend not compiled in — enable the 'helm' feature".into())
             }
         }
@@ -363,112 +489,51 @@ fn generate_for_backend(
     }
 }
 
-/// Generate using the iac-forge Backend trait (for Pulumi, Crossplane, Ansible, etc.).
+/// Render using the iac-forge Backend trait (for Pulumi, Crossplane, Ansible, etc.).
 #[allow(dead_code)]
-fn generate_via_backend(
+fn render_via_backend(
     backend: &dyn Backend,
     iac_provider: &iac_forge::IacProvider,
     iac_resources: &[iac_forge::IacResource],
     iac_data_sources: &[iac_forge::IacDataSource],
     iac_actions: &[iac_forge::IacAction],
-    output_dir: &Path,
-) -> Result<(), Box<dyn std::error::Error>> {
-    fs::create_dir_all(output_dir)?;
-
-    let mut artifact_count = 0;
-    let mut action_count = 0;
+) -> Result<Files, Box<dyn std::error::Error>> {
+    let mut files = Files::new();
+    let mut put = |artifacts: Vec<iac_forge::GeneratedArtifact>| {
+        for artifact in artifacts {
+            files.insert(PathBuf::from(&artifact.path), artifact.content.into_bytes());
+        }
+    };
 
     for resource in iac_resources {
-        let artifacts = backend.generate_resource(resource, iac_provider)?;
-        for artifact in &artifacts {
-            let out_path = output_dir.join(&artifact.path);
-            if let Some(parent) = out_path.parent() {
-                fs::create_dir_all(parent)?;
-            }
-            fs::write(&out_path, &artifact.content)?;
-            println!("  {} {}", "->".green(), artifact.path);
-            artifact_count += 1;
-        }
-
-        let test_artifacts = backend.generate_test(resource, iac_provider)?;
-        for artifact in &test_artifacts {
-            let out_path = output_dir.join(&artifact.path);
-            if let Some(parent) = out_path.parent() {
-                fs::create_dir_all(parent)?;
-            }
-            fs::write(&out_path, &artifact.content)?;
-            artifact_count += 1;
-        }
+        put(backend.generate_resource(resource, iac_provider)?);
+        put(backend.generate_test(resource, iac_provider)?);
     }
-
-    // Generate data source artifacts
     for ds in iac_data_sources {
-        let artifacts = backend.generate_data_source(ds, iac_provider)?;
-        for artifact in &artifacts {
-            let out_path = output_dir.join(&artifact.path);
-            if let Some(parent) = out_path.parent() {
-                fs::create_dir_all(parent)?;
-            }
-            fs::write(&out_path, &artifact.content)?;
-            println!("  {} {}", "->".green(), artifact.path);
-            artifact_count += 1;
-        }
+        put(backend.generate_data_source(ds, iac_provider)?);
     }
-
-    // Generate action artifacts (Phase 1.5 — action-style RPC modules).
     for action in iac_actions {
-        let artifacts = backend.generate_action(action, iac_provider)?;
-        for artifact in &artifacts {
-            let out_path = output_dir.join(&artifact.path);
-            if let Some(parent) = out_path.parent() {
-                fs::create_dir_all(parent)?;
-            }
-            fs::write(&out_path, &artifact.content)?;
-            println!("  {} {}", "->".green(), artifact.path);
-            artifact_count += 1;
-            action_count += 1;
-        }
+        put(backend.generate_action(action, iac_provider)?);
     }
+    put(backend.generate_provider(iac_provider, iac_resources, iac_data_sources)?);
 
-    // Generate provider-level artifacts
-    let provider_artifacts =
-        backend.generate_provider(iac_provider, iac_resources, iac_data_sources)?;
-    for artifact in &provider_artifacts {
-        let out_path = output_dir.join(&artifact.path);
-        if let Some(parent) = out_path.parent() {
-            fs::create_dir_all(parent)?;
-        }
-        fs::write(&out_path, &artifact.content)?;
-        println!("  {} {}", "->".green(), artifact.path);
-        artifact_count += 1;
-    }
-
-    println!(
-        "  {} {} artifacts written ({} action artifact(s) out of {})",
-        "=>".blue().bold(),
-        artifact_count,
-        action_count,
-        artifact_count
-    );
-
-    Ok(())
+    Ok(files)
 }
 
-/// Generate Terraform provider using the terraform-forge codegen path.
+/// Render the Terraform provider using the terraform-forge codegen path.
 ///
 /// Uses the complete `terraform_forge::generate_resource()` API which produces
 /// full CRUD Go files (Create/Read/Update/Delete/ImportState), tests, and
 /// provider registration.
 #[cfg(feature = "terraform")]
-fn generate_terraform(
+fn render_terraform(
     api: &Spec,
     provider_spec: &ProviderSpec,
-    _iac_provider: &iac_forge::IacProvider,
-    _iac_resources: &[iac_forge::IacResource],
     iac_data_sources: &[iac_forge::IacDataSource],
-    resource_files: &[std::path::PathBuf],
+    resource_files: &[PathBuf],
     output_dir: &Path,
-) -> Result<(), Box<dyn std::error::Error>> {
+    warn: &dyn Fn(String),
+) -> Result<Files, Box<dyn std::error::Error>> {
     let tf_provider = terraform_forge::ProviderSpec {
         provider: terraform_forge::ProviderMeta {
             name: provider_spec.provider.name.clone(),
@@ -489,27 +554,24 @@ fn generate_terraform(
 
     let defaults = tf_provider.defaults.clone();
     let sdk_import = &tf_provider.provider.sdk_import;
+    let resources_out = PathBuf::from("resources");
 
-    let resources_out = output_dir.join("resources");
-    let provider_out = output_dir.join("provider");
-    fs::create_dir_all(&resources_out)?;
-    fs::create_dir_all(&provider_out)?;
-
+    let mut files = Files::new();
     let mut type_names = Vec::new();
     let mut tf_names = Vec::new();
-    let mut test_count = 0;
     let mut skipped = 0;
 
     for file in resource_files {
+        if ResourceSpec::load(file)?.is_action() {
+            continue;
+        }
         let resource = terraform_forge::ResourceSpec::load(file)?;
 
         if let Err(e) = resource.validate(api) {
-            eprintln!("{} {}: {e}", "warning:".yellow().bold(), file.display());
+            warn(format!("{} {}: {e}", "warning:".yellow().bold(), file.display()));
             skipped += 1;
             continue;
         }
-
-        println!("  {} Generating {}", "->".green(), resource.resource.name);
 
         let generated =
             terraform_forge::generate_resource(&resource, api, &defaults, sdk_import)?;
@@ -517,54 +579,37 @@ fn generate_terraform(
         type_names.push(generated.resource_type_name.clone());
         tf_names.push(resource.resource.name.clone());
 
-        // Check for override file
         let override_path = output_dir.join("overrides").join(&generated.file_name);
-        if override_path.exists() {
-            println!(
+        let code = if override_path.exists() {
+            warn(format!(
                 "  {} Override exists, skipping: {}",
                 "!!".yellow(),
                 generated.file_name
-            );
-            fs::copy(&override_path, resources_out.join(&generated.file_name))?;
+            ));
+            fs::read(&override_path)?
         } else {
-            fs::write(resources_out.join(&generated.file_name), &generated.go_code)?;
-        }
+            generated.go_code.into_bytes()
+        };
+        files.insert(resources_out.join(&generated.file_name), code);
 
-        // Generate acceptance test scaffold
         let test = terraform_forge::generate_test(&resource);
-        fs::write(resources_out.join(&test.file_name), &test.go_code)?;
-        test_count += 1;
+        files.insert(resources_out.join(&test.file_name), test.go_code.into_bytes());
     }
 
     if skipped > 0 {
-        eprintln!(
+        warn(format!(
             "{} {skipped} resource(s) skipped due to validation errors",
             "warning:".yellow().bold()
-        );
+        ));
     }
 
-    // Generate provider.go
-    println!(
-        "  {} Generating provider.go ({} resources)",
-        "->".green(),
-        type_names.len()
-    );
     let data_source_names: Vec<String> = iac_data_sources.iter().map(|ds| ds.name.clone()).collect();
     let provider_code =
         terraform_forge::generate_provider(&tf_provider, &type_names, &tf_names, &data_source_names);
-    fs::write(provider_out.join("provider.go"), &provider_code)?;
+    files.insert(PathBuf::from("provider/provider.go"), provider_code.into_bytes());
+    files.insert(resources_out.join("helpers.go"), helpers_template::HELPERS_GO.as_bytes().to_vec());
 
-    // Generate common helpers
-    fs::write(resources_out.join("helpers.go"), helpers_template::HELPERS_GO)?;
-
-    println!(
-        "  {} Generated {} resources + {} tests + provider.go",
-        "=>".blue().bold(),
-        type_names.len(),
-        test_count,
-    );
-
-    Ok(())
+    Ok(files)
 }
 
 fn find_toml_files(dir: &Path) -> Result<Vec<std::path::PathBuf>, Box<dyn std::error::Error>> {
@@ -1378,5 +1423,135 @@ id_field = "name"
             output_dir.join("resources/resource_test_secret.go").exists(),
             "valid resource should still be generated"
         );
+    }
+
+    #[test]
+    fn generate_terraform_skips_action_specs() {
+        let dir = TempDir::new().unwrap();
+        let spec_path = write_minimal_spec(dir.path());
+        let provider_path = write_provider_toml(dir.path());
+        let resources_dir = dir.path().join("resources");
+        fs::create_dir_all(&resources_dir).unwrap();
+        write_resource_toml(&resources_dir);
+        let action = "[resource]\nname = \"test_action\"\ndescription = \"A\"\ncategory = \"test\"\nkind = \"action\"\n\n[action]\nendpoint = \"/create-secret\"\nschema = \"createSecret\"\n";
+        fs::write(resources_dir.join("action.toml"), action).unwrap();
+        let output_dir = dir.path().join("output");
+        let result = run(&BackendChoice::Terraform, &spec_path, &resources_dir, &output_dir, Some(&provider_path), None);
+        assert!(result.is_ok(), "an action spec must not fail terraform: {:?}", result.err());
+        assert!(output_dir.join("resources/resource_test_secret.go").exists());
+    }
+
+    fn locked_fixture(dir: &Path) -> (PathBuf, PathBuf, PathBuf, PathBuf, PathBuf) {
+        let spec_path = write_minimal_spec(dir);
+        let provider_path = write_provider_toml(dir);
+        let resources_dir = dir.join("resources");
+        fs::create_dir_all(&resources_dir).unwrap();
+        write_resource_toml(&resources_dir);
+        (spec_path, provider_path, resources_dir, dir.join("out"), dir.join("out/iac-forge.lock"))
+    }
+
+    fn inputs<'a>(backend: &'a BackendChoice, spec: &'a Path, res: &'a Path, out: &'a Path, provider: &'a Path) -> Inputs<'a> {
+        Inputs {
+            backend,
+            spec_path: spec,
+            resources_dir: res,
+            output_dir: out,
+            provider_path: Some(provider),
+            data_sources_dir: None,
+            stamp: true,
+            quiet: true,
+        }
+    }
+
+    #[test]
+    fn check_is_clean_after_locked_generate_and_render_is_deterministic() {
+        let dir = TempDir::new().unwrap();
+        let (spec, provider, res, out, lock) = locked_fixture(dir.path());
+        let b = BackendChoice::Steampipe;
+        let i = inputs(&b, &spec, &res, &out, &provider);
+        run_locked(&i, Some(&lock)).unwrap();
+        let receipt = surface::check(&i, Some(&lock));
+        assert_eq!(receipt.outcome.exit_code(), 0, "{receipt:?}");
+        assert!(receipt.checked > 0);
+        let first = fs::read(&lock).unwrap();
+        run_locked(&i, Some(&lock)).unwrap();
+        assert_eq!(fs::read(&lock).unwrap(), first);
+        let parsed: surface::Lock = serde_json::from_slice(&first).unwrap();
+        assert_eq!(parsed.generator.version, env!("CARGO_PKG_VERSION"));
+        assert_eq!(parsed.rows[0].spec.name, "spec.yaml");
+        assert_eq!(parsed.rows[0].ir.len(), 64);
+        for (path, _) in &parsed.rows[0].files {
+            if path.ends_with(".go") {
+                let text = fs::read_to_string(out.join(path)).unwrap();
+                assert!(text.starts_with(&format!("// {}", surface::marker())), "{path}");
+            }
+        }
+    }
+
+    #[test]
+    fn check_reports_drift_on_a_changed_byte() {
+        let dir = TempDir::new().unwrap();
+        let (spec, provider, res, out, lock) = locked_fixture(dir.path());
+        let b = BackendChoice::Steampipe;
+        let i = inputs(&b, &spec, &res, &out, &provider);
+        run_locked(&i, Some(&lock)).unwrap();
+        let parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        let victim = parsed.rows[0].files.keys().next().unwrap().clone();
+        let mut bytes = fs::read(out.join(&victim)).unwrap();
+        bytes.push(b'\n');
+        fs::write(out.join(&victim), bytes).unwrap();
+        let receipt = surface::check(&i, Some(&lock));
+        assert_eq!(receipt.outcome.exit_code(), 1);
+        assert_eq!(receipt.changed, vec![victim]);
+    }
+
+    #[test]
+    fn check_reports_missing_lock_and_stale_files() {
+        let dir = TempDir::new().unwrap();
+        let (spec, provider, res, out, lock) = locked_fixture(dir.path());
+        let b = BackendChoice::Steampipe;
+        let i = inputs(&b, &spec, &res, &out, &provider);
+        run_locked(&i, Some(&lock)).unwrap();
+        let mut parsed: surface::Lock = serde_json::from_slice(&fs::read(&lock).unwrap()).unwrap();
+        parsed.rows[0].files.insert("gone.go".into(), "0".repeat(64));
+        fs::write(out.join("gone.go"), "package gone\n").unwrap();
+        fs::write(&lock, parsed.to_bytes().unwrap()).unwrap();
+        let receipt = surface::check(&i, Some(&lock));
+        assert_eq!(receipt.outcome.exit_code(), 1);
+        assert_eq!(receipt.stale, vec!["gone.go".to_string()]);
+        assert_eq!(receipt.lock, "drift");
+        run_locked(&i, Some(&lock)).unwrap();
+        assert!(!out.join("gone.go").exists(), "generate removes files its previous lock owned");
+        fs::remove_file(&lock).unwrap();
+        let receipt = surface::check(&i, Some(&lock));
+        assert_eq!(receipt.outcome.exit_code(), 1);
+        assert_eq!(receipt.lock, "missing");
+    }
+
+    #[test]
+    fn check_reports_error_with_exit_two() {
+        let dir = TempDir::new().unwrap();
+        let (_, provider, res, out, lock) = locked_fixture(dir.path());
+        let missing = dir.path().join("absent.yaml");
+        let b = BackendChoice::Steampipe;
+        let receipt = surface::check(&inputs(&b, &missing, &res, &out, &provider), Some(&lock));
+        assert_eq!(receipt.outcome.exit_code(), 2);
+        assert!(receipt.error.is_some());
+    }
+
+    #[test]
+    fn unstamped_generate_is_byte_identical_to_the_old_path() {
+        let dir = TempDir::new().unwrap();
+        let (spec, provider, res, out, _) = locked_fixture(dir.path());
+        run(&BackendChoice::Steampipe, &spec, &res, &out, Some(&provider), None).unwrap();
+        assert!(!out.join("iac-forge.lock").exists());
+        let b = BackendChoice::Steampipe;
+        let mut i = inputs(&b, &spec, &res, &out, &provider);
+        i.stamp = false;
+        let rendered = render(&i).unwrap();
+        for (rel, bytes) in &rendered.files {
+            assert_eq!(&fs::read(out.join(rel)).unwrap(), bytes);
+            assert!(!String::from_utf8_lossy(bytes).contains("Code generated by iac-forge"));
+        }
     }
 }

@@ -353,9 +353,10 @@ dependencies = [
 
 [[package]]
 name = "iac-forge-cli"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "ansible-forge",
+ "blake3",
  "chrono",
  "clap",
  "colored",

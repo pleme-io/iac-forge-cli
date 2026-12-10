@@ -6,5 +6,6 @@ pub mod notify;
 #[cfg(feature = "helm")]
 pub mod post_validate;
 pub mod scaffold;
+pub mod surface;
 pub mod sync;
 pub mod validate;
